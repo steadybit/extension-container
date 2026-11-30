@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.10.3
+
+- build(deps): bump github.com/steadybit/extension-kit
+- build(deps): bump k8s.io/cri-api from 0.37.2 to 0.37.3
+- chore(deps): update runc to v1.6.0
+- chore: ignore CVE-2026-39821 for runc until a stable release bumps golang.org/x/net (#582)
+- chore: remove invalid artifacthub.io/images annotation
+
 ## v1.10.2
 
 - build(deps): bump github.com/KimMachineGun/automemlimit
