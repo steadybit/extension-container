@@ -56,7 +56,7 @@ jobs:
           retention-days: 3
 
   extension-ci:
-    uses: steadybit/extension-kit/.github/workflows/reusable-extension-ci.yml@main # NOSONAR githubactions:S7637 - our own action
+    uses: steadybit/extension-kit/.github/workflows/reusable-extension-ci.yml@ci/parallel-docker-build # NOSONAR githubactions:S7637 - our own action
     # The audit waits for the E2E tests (it merges their coverage), while the image build starts right away.
     with:
       wait_for_jobs: E2E Tests
