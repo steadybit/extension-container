@@ -291,11 +291,10 @@ func (a *networkAction) Start(ctx context.Context, state *NetworkActionState) (*
 		}
 		var toomany *netfault.ErrTooManyTcCommands
 		if errors.As(err, &toomany) {
-			result.Messages = new(append(*result.Messages, action_kit_api.Message{
-				Level:   extutil.Ptr(action_kit_api.Error),
-				Message: fmt.Sprintf("Too many tc commands (%d) generated. This happens when too many excludes for steadybit agent and extensions are needed. Please configure a more specific attack by adding ports, and/or CIDRs to the parameters.", toomany.Count),
-			}))
-			return &result, nil
+			return &result, extension_kit.ExtensionError{
+				Title:  fmt.Sprintf("Network attack not applied: too many tc commands (%d) generated.", toomany.Count),
+				Detail: extutil.Ptr("This happens when too many excludes for steadybit agent and extensions are needed. Please configure a more specific attack by adding ports, and/or CIDRs to the parameters."),
+			}
 		}
 		return &result, extension_kit.ToError("Failed to apply network settings.", err)
 	}
