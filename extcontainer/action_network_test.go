@@ -1057,6 +1057,11 @@ func Test_mapToNetworkFilter_excludePort(t *testing.T) {
 			wantExcluded: []string{"0.0.0.0/0 22 # parameters", "0.0.0.0/0 8000-8201 # parameters", "0.0.0.0/0 9000-9001 # parameters", "::/0 22 # parameters", "::/0 8000-8201 # parameters", "::/0 9000-9001 # parameters"},
 		},
 		{
+			name:         "several ports in one entry are rejected, not glued into another port",
+			actionConfig: map[string]any{"excludePort": []any{"22 80"}},
+			wantErr:      "invalid exclude port",
+		},
+		{
 			name:         "ranges adding up to all ports are rejected",
 			actionConfig: map[string]any{"excludePort": []any{"1-30000", "30001-65534"}},
 			wantErr:      "excluding all ports",

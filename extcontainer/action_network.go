@@ -383,9 +383,14 @@ func parsePortRanges(raw []string) ([]network.PortRange, error) {
 func parseExcludePorts(raw []string) ([]network.PortRange, error) {
 	var ranges []network.PortRange
 	for _, r := range raw {
-		r = strings.Join(strings.Fields(r), "")
+		// Only the whitespace around the entry and around the "-" is dropped: removing all of it would glue two ports
+		// entered in one field, e.g. "22 80", into another port.
+		r = strings.TrimSpace(r)
 		if r == "" {
 			continue
+		}
+		if from, to, ok := strings.Cut(r, "-"); ok {
+			r = strings.TrimSpace(from) + "-" + strings.TrimSpace(to)
 		}
 		parsed, err := network.ParsePortRange(r)
 		if err != nil {
