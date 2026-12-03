@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   extension-ci:
-    uses: steadybit/extension-kit/.github/workflows/reusable-extension-ci.yml@ci/parallel-docker-build # NOSONAR githubactions:S7637 - our own action
+    uses: steadybit/extension-kit/.github/workflows/reusable-extension-ci.yml@main # NOSONAR githubactions:S7637 - our own action
     with:
       # The E2E tests run in parallel with the image build; the audit waits for them.
       e2e_runtimes: '["docker", "containerd", "cri-o"]'
