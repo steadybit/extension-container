@@ -1,10 +1,18 @@
 # Changelog
 
-## Unreleased
+## v1.11.0
 
-- fix: a network attack that needs too many tc rules (e.g. about 500 or more scattered single `Exclude Ports`) now fails at Prepare with a message to use port ranges or CIDRs. Before, it started without any effect and then failed at Stop with "Failed to revert network settings".
-- feat: new `Exclude Ports` (`excludePort`) parameter on the network attacks sharing the hostname/IP/port filters (delay, loss, corruption, bandwidth, blackhole, TCP reset in packet-level mode) — spare traffic to/from the given ports or port ranges (e.g. `22` or `8000-8100`) on every address. Excludes always take precedence over the include restrictions.
+- chore(deps): bump action-kit commons to v1.16.2 and SDK to v1.4.2 (#587)
+- chore(deps): bump extension-kit to v1.13.1 and discovery-kit SDK to v1.5.1
+- chore(deps): update action_kit_sdk to v1.4.3 and discovery_kit_sdk to v1.5.2
+- chore(deps): update discovery_kit_sdk to v1.5.3
+- chore: stop passing the unused token to ghcr-cleanup (#586)
 - chore: test that every action parameter label and description fits the 255 characters the platform shows, and shorten the `Exclude Ports` descriptions that did not
+- feat: add exclude ports parameter to network attacks (#589)
+- feat: new `Exclude Ports` (`excludePort`) parameter on the network attacks sharing the hostname/IP/port filters (delay, loss, corruption, bandwidth, blackhole, TCP reset in packet-level mode) — spare traffic to/from the given ports or port ranges (e.g. `22` or `8000-8100`) on every address. Excludes always take precedence over the include restrictions.
+- fix: a network attack that needs too many tc rules (e.g. about 500 or more scattered single `Exclude Ports`) now fails at Prepare with a message to use port ranges or CIDRs. Before, it started without any effect and then failed at Stop with "Failed to revert network settings".
+- fix: keep parameter tooltips within the 255 characters the platform shows (#591)
+- fix: refuse a network attack over the tc rule limit at Prepare (#592)
 
 ## v1.10.3
 
