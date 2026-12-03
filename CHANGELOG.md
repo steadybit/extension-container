@@ -3,6 +3,7 @@
 ## Unreleased
 
 - feat: new `Exclude Ports` (`excludePort`) parameter on the network attacks sharing the hostname/IP/port filters (delay, loss, corruption, bandwidth, blackhole, TCP reset in packet-level mode) — spare traffic to/from the given ports or port ranges (e.g. `22` or `8000-8100`) on every address. Excludes always take precedence over the include restrictions.
+- chore: test that every action parameter label and description fits the 255 characters the platform shows, and shorten the `Exclude Ports` descriptions that did not
 
 ## v1.10.3
 

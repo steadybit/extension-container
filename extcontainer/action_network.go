@@ -147,7 +147,7 @@ var commonNetworkParameters = []action_kit_api.ActionParameter{
 	{
 		Name:        "excludePort",
 		Label:       "Exclude Ports",
-		Description: new("Exclude traffic to/from these ports or port ranges (e.g. 22 or 8000-8100) from being affected, whatever the address. Excludes always take precedence over the include restrictions above (hostnames, IPs/CIDRs, ports), e.g. affect all traffic except SSH on port 22. Prefer port ranges over long lists of single ports: every entry adds network rules, and too many make the attack fail. Ranges within 32768-60999 also spare outgoing connections whose local port falls into them."),
+		Description: new("Exclude traffic to/from these ports or port ranges (e.g. 22 or 8000-8100), whatever the address. Excludes take precedence over the include restrictions above. Prefer ranges over many single ports: too many entries make the attack fail."),
 		Type:        action_kit_api.ActionParameterTypeStringArray,
 		Required:    new(false),
 		Advanced:    new(true),
