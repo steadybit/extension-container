@@ -57,8 +57,9 @@ jobs:
 
   extension-ci:
     uses: steadybit/extension-kit/.github/workflows/reusable-extension-ci.yml@main # NOSONAR githubactions:S7637 - our own action
-    needs: [e2e-tests]
+    # The audit waits for the E2E tests (it merges their coverage), while the image build starts right away.
     with:
+      wait_for_jobs: E2E Tests
       build_linux_packages: true
       VERSION_BUMPER_APPID: ${{ vars.GH_APP_STEADYBIT_APP_ID }}
       restart_test_environments: true
