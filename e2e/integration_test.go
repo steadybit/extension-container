@@ -152,6 +152,10 @@ func TestWithMinikube(t *testing.T) {
 			Test: testNetworkDelayTcpPsh,
 		},
 		{
+			Name: "network delay with too many exclude ports",
+			Test: testNetworkDelayTooManyExcludePorts,
+		},
+		{
 			Name: "network block dns",
 			Test: testNetworkBlockDns,
 		},
@@ -379,6 +383,36 @@ func testNetworkDelay(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 			netperf.AssertLatency(t, 0, unaffectedLatency+40*time.Millisecond)
 		})
 	}
+	requireAllSidecarsCleanedUp(t, m, e)
+}
+
+// 1000 scattered single exclude ports need about 4000 tc commands, more than an
+// interface supports: the attack must be refused at Prepare, before it touches the
+// container, instead of starting without effect and failing at Stop.
+func testNetworkDelayTooManyExcludePorts(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
+	nginx := e2e.Nginx{Minikube: m}
+	err := nginx.Deploy("nginx-network-delay-too-many-ports")
+	require.NoError(t, err, "failed to create pod")
+	defer func() { _ = nginx.Delete() }()
+
+	target, err := nginx.Target()
+	require.NoError(t, err)
+
+	var ports []string
+	for i := 0; i < 1000; i++ {
+		ports = append(ports, strconv.Itoa(20001+2*i)) // not adjacent, so they cannot merge into ranges
+	}
+	config := map[string]any{
+		"duration":     10000,
+		"networkDelay": 200,
+		"excludePort":  ports,
+	}
+
+	action, err := e.RunAction(fmt.Sprintf("%s.network_delay", extcontainer.BaseActionID), target, config, &action_kit_api.ExecutionContext{})
+	defer func() { _ = action.Cancel() }()
+	require.ErrorContains(t, err, "tc commands per network interface")
+	require.ErrorContains(t, err, "use port ranges")
+
 	requireAllSidecarsCleanedUp(t, m, e)
 }
 

@@ -304,7 +304,7 @@ func (a *networkAction) Start(ctx context.Context, state *NetworkActionState) (*
 		if errors.As(err, &toomany) {
 			result.Messages = new(append(*result.Messages, action_kit_api.Message{
 				Level:   extutil.Ptr(action_kit_api.Error),
-				Message: fmt.Sprintf("Too many tc commands (%d) generated. This happens when too many excludes for steadybit agent and extensions are needed. Please configure a more specific attack by adding ports, and/or CIDRs to the parameters.", toomany.Count),
+				Message: toomany.Error(),
 			}))
 			return &result, nil
 		}
