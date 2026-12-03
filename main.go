@@ -84,6 +84,22 @@ func main() {
 	r := ociruntime.NewOciRuntimeWithCrunForSidecars(ociRuntimeCfg)
 
 	discovery_kit_sdk.Register(extcontainer.NewContainerDiscovery(client))
+	registerActions(r, client)
+
+	exthttp.RegisterRevisionedHandler("/", getExtensionList)
+
+	extsignals.ActivateSignalHandlers()
+
+	action_kit_sdk.RegisterCoverageEndpoints()
+
+	exthealth.SetReady(true)
+
+	exthttp.Listen(exthttp.ListenOpts{
+		Port: int(config.Config.Port),
+	})
+}
+
+func registerActions(r ociruntime.OciRuntime, client types.Client) {
 	action_kit_sdk.RegisterAction(extcontainer.NewPauseContainerAction(client))
 	action_kit_sdk.RegisterAction(extcontainer.NewStopContainerAction(client))
 	action_kit_sdk.RegisterAction(extcontainer.NewStressCpuContainerAction(r, client))
@@ -101,18 +117,6 @@ func main() {
 	action_kit_sdk.RegisterAction(extcontainer.NewNetworkTcpResetContainerAction(r, client))
 	action_kit_sdk.RegisterAction(extcontainer.NewFillDiskContainerAction(r, client))
 	action_kit_sdk.RegisterAction(extcontainer.NewFillMemoryContainerAction(r, client))
-
-	exthttp.RegisterRevisionedHandler("/", getExtensionList)
-
-	extsignals.ActivateSignalHandlers()
-
-	action_kit_sdk.RegisterCoverageEndpoints()
-
-	exthealth.SetReady(true)
-
-	exthttp.Listen(exthttp.ListenOpts{
-		Port: int(config.Config.Port),
-	})
 }
 
 type ExtensionListResponse struct {
