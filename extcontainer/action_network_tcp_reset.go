@@ -170,7 +170,7 @@ func tcpResetParameters() []action_kit_api.ActionParameter {
 			Type: action_kit_api.ActionParameterTypeStringArray, Required: extutil.Ptr(false), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter), Order: extutil.Ptr(105),
 		},
 		{
-			Name: "excludePort", Label: "Exclude Ports", Description: extutil.Ptr("Packet-level mode only: exclude traffic to/from these ports or port ranges (e.g. 22 or 8000-8100), whatever the address. Excludes take precedence over includes."),
+			Name: "excludePort", Label: "Exclude Ports", Description: extutil.Ptr("Packet-level mode only: exclude traffic to/from these ports or port ranges (e.g. 22 or 8000-8100), whatever the address. Excludes take precedence over includes. Prefer port ranges over long lists of single ports: every entry adds network rules, and too many make the attack fail."),
 			Type: action_kit_api.ActionParameterTypeStringArray, Required: extutil.Ptr(false), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter), Order: extutil.Ptr(106),
 		},
 		{
