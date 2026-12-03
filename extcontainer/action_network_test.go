@@ -1020,3 +1020,94 @@ func Test_dependencyFault_upstreamSkipVerifyNotInTrafficFilter(t *testing.T) {
 		require.Nil(t, params[i].Group, spec.id)
 	}
 }
+
+func Test_mapToNetworkFilter_excludePort(t *testing.T) {
+	tests := []struct {
+		name         string
+		actionConfig map[string]any
+		wantExcluded []string
+		wantErr      string
+	}{
+		{
+			name:         "no excludePort yields no port excludes",
+			actionConfig: map[string]any{},
+			wantExcluded: nil,
+		},
+		{
+			name: "excluded ports and ranges are spared on every address",
+			actionConfig: map[string]any{
+				"excludePort": []any{"22", "8000-8100", ""},
+			},
+			wantExcluded: []string{"0.0.0.0/0 22 # parameters", "0.0.0.0/0 8000-8100 # parameters", "::/0 22 # parameters", "::/0 8000-8100 # parameters"},
+		},
+		{
+			name: "excludePort composes with include ports and excludeIp",
+			actionConfig: map[string]any{
+				"port":        []any{"8000-9000"},
+				"excludeIp":   []any{"10.0.0.0/8"},
+				"excludePort": []any{"8080"},
+			},
+			wantExcluded: []string{"0.0.0.0/0 8080 # parameters", "10.0.0.0/8 # parameters", "::/0 8080 # parameters"},
+		},
+		{
+			name: "overlapping, adjacent, duplicate and padded ranges are merged",
+			actionConfig: map[string]any{
+				"excludePort": []any{"8050-8200", "8000-8100", "8201", "22", " 22 ", "9000 - 9001"},
+			},
+			wantExcluded: []string{"0.0.0.0/0 22 # parameters", "0.0.0.0/0 8000-8201 # parameters", "0.0.0.0/0 9000-9001 # parameters", "::/0 22 # parameters", "::/0 8000-8201 # parameters", "::/0 9000-9001 # parameters"},
+		},
+		{
+			name:         "several ports in one entry are rejected, not glued into another port",
+			actionConfig: map[string]any{"excludePort": []any{"22 80"}},
+			wantErr:      "invalid exclude port",
+		},
+		{
+			name:         "ranges adding up to all ports are rejected",
+			actionConfig: map[string]any{"excludePort": []any{"1-30000", "30001-65534"}},
+			wantErr:      "excluding all ports",
+		},
+		{
+			name:         "invalid excludePort is rejected",
+			actionConfig: map[string]any{"excludePort": []any{"not-a-port"}},
+			wantErr:      "invalid exclude port: invalid port range",
+		},
+		{
+			name:         "excluding all ports is rejected",
+			actionConfig: map[string]any{"excludePort": []any{"*"}},
+			wantErr:      "excluding all ports",
+		},
+		{
+			name:         "excluding the full port range is rejected",
+			actionConfig: map[string]any{"excludePort": []any{"1-65534"}},
+			wantErr:      "excluding all ports",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			filter, _, err := mapToNetworkFilter(context.Background(), newMockedRunc(), netfault.SidecarOpts{}, tt.actionConfig, nil)
+			if tt.wantErr != "" {
+				require.ErrorContains(t, err, tt.wantErr)
+				return
+			}
+			require.NoError(t, err)
+
+			var parameterExcludes []string
+			for _, e := range filter.Exclude {
+				if e.Comment == "parameters" {
+					parameterExcludes = append(parameterExcludes, e.String())
+				}
+			}
+			require.ElementsMatch(t, tt.wantExcluded, parameterExcludes)
+		})
+	}
+}
+
+func Test_packetLevelOnlyParametersSet(t *testing.T) {
+	require.Empty(t, packetLevelOnlyParametersSet(map[string]interface{}{"excludePort": []any{""}, "hostname": []any{"example.com"}}))
+	require.Equal(t, []string{"Exclude Hostnames", "Exclude Ports", "Network Interface"}, packetLevelOnlyParametersSet(map[string]interface{}{
+		"excludeHostname":  []any{"example.com"},
+		"excludePort":      []any{"22"},
+		"networkInterface": []any{"eth0"},
+	}))
+}

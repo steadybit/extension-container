@@ -3,6 +3,7 @@
 package extcontainer
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -142,6 +143,16 @@ var commonNetworkParameters = []action_kit_api.ActionParameter{
 		Advanced:    new(true),
 		Group:       new(groupTrafficFilter),
 		Order:       new(105),
+	},
+	{
+		Name:        "excludePort",
+		Label:       "Exclude Ports",
+		Description: new("Exclude traffic to/from these ports or port ranges (e.g. 22 or 8000-8100) from being affected, whatever the address. Excludes always take precedence over the include restrictions above (hostnames, IPs/CIDRs, ports), e.g. affect all traffic except SSH on port 22. Prefer port ranges over long lists of single ports: every entry adds network rules, and too many make the attack fail. Ranges within 32768-60999 also spare outgoing connections whose local port falls into them."),
+		Type:        action_kit_api.ActionParameterTypeStringArray,
+		Required:    new(false),
+		Advanced:    new(true),
+		Group:       new(groupTrafficFilter),
+		Order:       new(106),
 	},
 }
 
@@ -367,6 +378,53 @@ func parsePortRanges(raw []string) ([]network.PortRange, error) {
 	return ranges, nil
 }
 
+// parseExcludePorts parses the Exclude Ports parameter. Overlapping and adjacent ranges are merged, which keeps the
+// number of network rules down, and ports adding up to every port are rejected, as the attack would do nothing.
+func parseExcludePorts(raw []string) ([]network.PortRange, error) {
+	var ranges []network.PortRange
+	for _, r := range raw {
+		// Only the whitespace around the entry and around the "-" is dropped: removing all of it would glue two ports
+		// entered in one field, e.g. "22 80", into another port.
+		r = strings.TrimSpace(r)
+		if r == "" {
+			continue
+		}
+		if from, to, ok := strings.Cut(r, "-"); ok {
+			r = strings.TrimSpace(from) + "-" + strings.TrimSpace(to)
+		}
+		parsed, err := network.ParsePortRange(r)
+		if err != nil {
+			return nil, fmt.Errorf("invalid exclude port: %w", err)
+		}
+		ranges = append(ranges, parsed)
+	}
+
+	ranges = mergePortRanges(ranges)
+	for _, r := range ranges {
+		if r.From <= network.PortRangeAny.From && r.To >= network.PortRangeAny.To {
+			return nil, errors.New("excluding all ports would spare all traffic from the attack, exclude specific ports or port ranges instead")
+		}
+	}
+	return ranges, nil
+}
+
+// mergePortRanges sorts the ranges and merges the overlapping and adjacent ones.
+func mergePortRanges(ranges []network.PortRange) []network.PortRange {
+	ranges = slices.Clone(ranges)
+	slices.SortFunc(ranges, func(a, b network.PortRange) int {
+		return cmp.Or(cmp.Compare(a.From, b.From), cmp.Compare(a.To, b.To))
+	})
+	var merged []network.PortRange
+	for _, r := range ranges {
+		if n := len(merged); n > 0 && (merged[n-1].Overlap(r) || merged[n-1].IsNeighbor(r)) {
+			merged[n-1] = merged[n-1].Merge(r)
+			continue
+		}
+		merged = append(merged, r)
+	}
+	return merged
+}
+
 func mapToNetworkFilter(ctx context.Context, r ociruntime.OciRuntime, sidecar netfault.SidecarOpts, actionConfig map[string]any, restrictedEndpoints []action_kit_api.RestrictedEndpoint) (netfault.Filter, action_kit_api.Messages, error) {
 	includeCidrs, unresolved := network.ParseCIDRs(append(
 		extutil.ToStringArray(actionConfig["ip"]),
@@ -420,6 +478,17 @@ func mapToNetworkFilter(ctx context.Context, r ociruntime.OciRuntime, sidecar ne
 		userExcludes[i].Comment = "parameters"
 	}
 	excludes = append(excludes, userExcludes...)
+
+	excludePortRanges, err := parseExcludePorts(extutil.ToStringArray(actionConfig["excludePort"]))
+	if err != nil {
+		return netfault.Filter{}, nil, err
+	}
+	// An excluded port is spared on every address.
+	portExcludes := network.NewNetWithPortRanges(network.NetAny, excludePortRanges...)
+	for i := range portExcludes {
+		portExcludes[i].Comment = "parameters"
+	}
+	excludes = append(excludes, portExcludes...)
 
 	excludes = append(excludes, network.ComputeExcludesForOwnIpAndPorts(config.Config.Port, config.Config.HealthPort)...)
 

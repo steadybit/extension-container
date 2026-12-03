@@ -73,7 +73,7 @@ func getNetworkDelayDescription() action_kit_api.ActionDescription {
 				Required:    new(false),
 				Advanced:    new(true),
 				Group:       new(groupTrafficFilter),
-				Order:       new(106),
+				Order:       new(107),
 			},
 			action_kit_api.ActionParameter{
 				Name:         "tcpDataPacketsOnly",
@@ -84,7 +84,7 @@ func getNetworkDelayDescription() action_kit_api.ActionDescription {
 				Required:     new(true),
 				Advanced:     new(true),
 				Group:        new(groupTrafficFilter),
-				Order:        new(107),
+				Order:        new(108),
 			},
 		),
 	}

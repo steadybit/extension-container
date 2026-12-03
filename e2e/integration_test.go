@@ -277,6 +277,7 @@ func testNetworkDelay(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 		hostname            []string
 		port                []string
 		excludeIp           []string
+		excludePort         []string
 		interfaces          []string
 		restrictedEndpoints []action_kit_api.RestrictedEndpoint
 		wantedDelay         bool
@@ -317,6 +318,31 @@ func testNetworkDelay(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 			restrictedEndpoints: generateRestrictedEndpoints(1500),
 			wantedDelay:         false,
 		},
+		{
+			name:                "should not delay traffic for excluded port",
+			excludePort:         []string{"5000"},
+			restrictedEndpoints: generateRestrictedEndpoints(1500),
+			wantedDelay:         false,
+		},
+		{
+			name:                "should not delay traffic for excluded port range",
+			excludePort:         []string{"4999-5001"},
+			restrictedEndpoints: generateRestrictedEndpoints(1500),
+			wantedDelay:         false,
+		},
+		{
+			name:                "should delay traffic when another port is excluded",
+			excludePort:         []string{"1"},
+			restrictedEndpoints: generateRestrictedEndpoints(1500),
+			wantedDelay:         true,
+		},
+		{
+			name:                "should not delay included port when it is excluded, too",
+			port:                []string{"5000"},
+			excludePort:         []string{"5000"},
+			restrictedEndpoints: generateRestrictedEndpoints(1500),
+			wantedDelay:         false,
+		},
 	}
 
 	unaffectedLatency, err := netperf.MeasureLatency()
@@ -332,6 +358,7 @@ func testNetworkDelay(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 			"hostname":           tt.hostname,
 			"port":               tt.port,
 			"excludeIp":          tt.excludeIp,
+			"excludePort":        tt.excludePort,
 			"networkInterface":   tt.interfaces,
 		}
 
@@ -502,12 +529,13 @@ func testNetworkPackageLoss(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 	require.NoError(t, err)
 
 	tests := []struct {
-		name       string
-		ip         []string
-		hostname   []string
-		port       []string
-		interfaces []string
-		wantedLoss bool
+		name        string
+		ip          []string
+		hostname    []string
+		port        []string
+		excludePort []string
+		interfaces  []string
+		wantedLoss  bool
 	}{
 		{
 			name:       "should loose packages on all traffic",
@@ -524,6 +552,11 @@ func testNetworkPackageLoss(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 			port:       []string{"80"},
 			wantedLoss: false,
 		},
+		{
+			name:        "should not loose packages on excluded port 5001 traffic",
+			excludePort: []string{"5001"},
+			wantedLoss:  false,
+		},
 	}
 
 	for _, tt := range tests {
@@ -534,6 +567,7 @@ func testNetworkPackageLoss(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 			"ip":               tt.ip,
 			"hostname":         tt.hostname,
 			"port":             tt.port,
+			"excludePort":      tt.excludePort,
 			"networkInterface": tt.interfaces,
 		}
 
@@ -573,6 +607,7 @@ func testNetworkPackageCorruption(t *testing.T, m *e2e.Minikube, e *e2e.Extensio
 		ip               []string
 		hostname         []string
 		port             []string
+		excludePort      []string
 		interfaces       []string
 		wantedCorruption bool
 	}{
@@ -591,6 +626,11 @@ func testNetworkPackageCorruption(t *testing.T, m *e2e.Minikube, e *e2e.Extensio
 			port:             []string{"80"},
 			wantedCorruption: false,
 		},
+		{
+			name:             "should not corrupt packages on excluded port 5001 traffic",
+			excludePort:      []string{"5001"},
+			wantedCorruption: false,
+		},
 	}
 
 	for _, tt := range tests {
@@ -601,6 +641,7 @@ func testNetworkPackageCorruption(t *testing.T, m *e2e.Minikube, e *e2e.Extensio
 			"ip":                tt.ip,
 			"hostname":          tt.hostname,
 			"port":              tt.port,
+			"excludePort":       tt.excludePort,
 			"networkInterface":  tt.interfaces,
 		}
 
@@ -641,6 +682,7 @@ func testNetworkLimitBandwidth(t *testing.T, m *e2e.Minikube, e *e2e.Extension) 
 		ip          []string
 		hostname    []string
 		port        []string
+		excludePort []string
 		interfaces  []string
 		wantedLimit bool
 	}{
@@ -659,6 +701,11 @@ func testNetworkLimitBandwidth(t *testing.T, m *e2e.Minikube, e *e2e.Extension) 
 			port:        []string{"80"},
 			wantedLimit: false,
 		},
+		{
+			name:        "should not limit bandwidth on excluded port 5001 traffic",
+			excludePort: []string{"5001"},
+			wantedLimit: false,
+		},
 	}
 
 	unlimited, err := iperf.MeasureBandwidth()
@@ -672,6 +719,7 @@ func testNetworkLimitBandwidth(t *testing.T, m *e2e.Minikube, e *e2e.Extension) 
 			"ip":               tt.ip,
 			"hostname":         tt.hostname,
 			"port":             tt.port,
+			"excludePort":      tt.excludePort,
 			"networkInterface": tt.interfaces,
 		}
 
@@ -712,6 +760,7 @@ func testNetworkBlackhole(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 		ip               []string
 		hostname         []string
 		port             []string
+		excludePort      []string
 		wantedReachable  bool
 		wantedReachesUrl bool
 		wantedCanPing    bool
@@ -750,14 +799,22 @@ func testNetworkBlackhole(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 			wantedReachesUrl: false,
 			wantedCanPing:    true,
 		},
+		{
+			name:             "should blackhole all traffic but the excluded port 80",
+			excludePort:      []string{"80"},
+			wantedReachable:  true,
+			wantedReachesUrl: false,
+			wantedCanPing:    false,
+		},
 	}
 
 	for _, tt := range tests {
 		config := map[string]any{
-			"duration": 10000,
-			"ip":       tt.ip,
-			"hostname": tt.hostname,
-			"port":     tt.port,
+			"duration":    10000,
+			"ip":          tt.ip,
+			"hostname":    tt.hostname,
+			"port":        tt.port,
+			"excludePort": tt.excludePort,
 		}
 
 		hostnameBefore, err := m.PodExec(nginx.Pod, "nginx", "hostname")
@@ -1055,6 +1112,7 @@ func testNetworkTcpReset(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 		ip               []string
 		hostname         []string
 		port             []string
+		excludePort      []string
 		interfaces       []string
 		wantedReachable  bool
 		wantedReachesUrl bool
@@ -1101,6 +1159,19 @@ func testNetworkTcpReset(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 			wantedReachable:  false,
 			wantedReachesUrl: false,
 		},
+		{
+			name:             "should reset all traffic but the excluded port 80",
+			excludePort:      []string{"80"},
+			wantedReachable:  true,
+			wantedReachesUrl: false,
+		},
+		{
+			name:             "should reset port 443 traffic only, as port 80 is excluded",
+			port:             []string{"80", "443"},
+			excludePort:      []string{"80"},
+			wantedReachable:  true,
+			wantedReachesUrl: false,
+		},
 	}
 
 	for _, tt := range tests {
@@ -1109,6 +1180,7 @@ func testNetworkTcpReset(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 			"ip":               tt.ip,
 			"hostname":         tt.hostname,
 			"port":             tt.port,
+			"excludePort":      tt.excludePort,
 			"networkInterface": tt.interfaces,
 		}
 

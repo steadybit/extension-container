@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- feat: new `Exclude Ports` (`excludePort`) parameter on the network attacks sharing the hostname/IP/port filters (delay, loss, corruption, bandwidth, blackhole, TCP reset in packet-level mode) — spare traffic to/from the given ports or port ranges (e.g. `22` or `8000-8100`) on every address. Excludes always take precedence over the include restrictions.
+
 ## v1.10.3
 
 - build(deps): bump github.com/steadybit/extension-kit
