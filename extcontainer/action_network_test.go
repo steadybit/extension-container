@@ -1020,3 +1020,68 @@ func Test_dependencyFault_upstreamSkipVerifyNotInTrafficFilter(t *testing.T) {
 		require.Nil(t, params[i].Group, spec.id)
 	}
 }
+
+func Test_mapToNetworkFilter_excludePort(t *testing.T) {
+	tests := []struct {
+		name         string
+		actionConfig map[string]any
+		wantExcluded []string
+		wantErr      string
+	}{
+		{
+			name:         "no excludePort yields no port excludes",
+			actionConfig: map[string]any{},
+			wantExcluded: nil,
+		},
+		{
+			name: "excluded ports and ranges are spared on every address",
+			actionConfig: map[string]any{
+				"excludePort": []any{"22", "8000-8100", ""},
+			},
+			wantExcluded: []string{"0.0.0.0/0 22 # parameters", "0.0.0.0/0 8000-8100 # parameters", "::/0 22 # parameters", "::/0 8000-8100 # parameters"},
+		},
+		{
+			name: "excludePort composes with include ports and excludeIp",
+			actionConfig: map[string]any{
+				"port":        []any{"8000-9000"},
+				"excludeIp":   []any{"10.0.0.0/8"},
+				"excludePort": []any{"8080"},
+			},
+			wantExcluded: []string{"0.0.0.0/0 8080 # parameters", "10.0.0.0/8 # parameters", "::/0 8080 # parameters"},
+		},
+		{
+			name:         "invalid excludePort is rejected",
+			actionConfig: map[string]any{"excludePort": []any{"not-a-port"}},
+			wantErr:      "invalid port range",
+		},
+		{
+			name:         "excluding all ports is rejected",
+			actionConfig: map[string]any{"excludePort": []any{"*"}},
+			wantErr:      "excluding all ports",
+		},
+		{
+			name:         "excluding the full port range is rejected",
+			actionConfig: map[string]any{"excludePort": []any{"1-65534"}},
+			wantErr:      "excluding all ports",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			filter, _, err := mapToNetworkFilter(context.Background(), newMockedRunc(), netfault.SidecarOpts{}, tt.actionConfig, nil)
+			if tt.wantErr != "" {
+				require.ErrorContains(t, err, tt.wantErr)
+				return
+			}
+			require.NoError(t, err)
+
+			var parameterExcludes []string
+			for _, e := range filter.Exclude {
+				if e.Comment == "parameters" {
+					parameterExcludes = append(parameterExcludes, e.String())
+				}
+			}
+			require.ElementsMatch(t, tt.wantExcluded, parameterExcludes)
+		})
+	}
+}

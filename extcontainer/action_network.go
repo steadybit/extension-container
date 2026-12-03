@@ -143,6 +143,16 @@ var commonNetworkParameters = []action_kit_api.ActionParameter{
 		Group:       new(groupTrafficFilter),
 		Order:       new(105),
 	},
+	{
+		Name:        "excludePort",
+		Label:       "Exclude Ports",
+		Description: new("Exclude traffic to/from these ports or port ranges (e.g. 22 or 8000-8100) from being affected, whatever the address. Excludes always take precedence over the include restrictions above (hostnames, IPs/CIDRs, ports), e.g. affect all traffic except SSH on port 22."),
+		Type:        action_kit_api.ActionParameterTypeStringArray,
+		Required:    new(false),
+		Advanced:    new(true),
+		Group:       new(groupTrafficFilter),
+		Order:       new(106),
+	},
 }
 
 func (a *networkAction) NewEmptyState() NetworkActionState {
@@ -420,6 +430,20 @@ func mapToNetworkFilter(ctx context.Context, r ociruntime.OciRuntime, sidecar ne
 		userExcludes[i].Comment = "parameters"
 	}
 	excludes = append(excludes, userExcludes...)
+
+	excludePortRanges, err := parsePortRanges(extutil.ToStringArray(actionConfig["excludePort"]))
+	if err != nil {
+		return netfault.Filter{}, nil, err
+	}
+	if slices.Contains(excludePortRanges, network.PortRangeAny) {
+		return netfault.Filter{}, nil, errors.New("excluding all ports would spare all traffic from the attack, exclude specific ports or port ranges instead")
+	}
+	// An excluded port is spared on every address.
+	portExcludes := network.NewNetWithPortRanges(network.NetAny, excludePortRanges...)
+	for i := range portExcludes {
+		portExcludes[i].Comment = "parameters"
+	}
+	excludes = append(excludes, portExcludes...)
 
 	excludes = append(excludes, network.ComputeExcludesForOwnIpAndPorts(config.Config.Port, config.Config.HealthPort)...)
 

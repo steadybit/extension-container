@@ -170,15 +170,19 @@ func tcpResetParameters() []action_kit_api.ActionParameter {
 			Type: action_kit_api.ActionParameterTypeStringArray, Required: extutil.Ptr(false), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter), Order: extutil.Ptr(105),
 		},
 		{
-			Name: "networkInterface", Label: "Network Interface", Description: extutil.Ptr("Packet-level mode only: target network interface(s). All if none specified."),
+			Name: "excludePort", Label: "Exclude Ports", Description: extutil.Ptr("Packet-level mode only: exclude traffic to/from these ports or port ranges (e.g. 22 or 8000-8100), whatever the address. Excludes take precedence over includes."),
 			Type: action_kit_api.ActionParameterTypeStringArray, Required: extutil.Ptr(false), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter), Order: extutil.Ptr(106),
+		},
+		{
+			Name: "networkInterface", Label: "Network Interface", Description: extutil.Ptr("Packet-level mode only: target network interface(s). All if none specified."),
+			Type: action_kit_api.ActionParameterTypeStringArray, Required: extutil.Ptr(false), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter), Order: extutil.Ptr(107),
 		},
 		l7AttackLocalhostParameter(),
 	}
 	// L7 mode decrypts HTTPS with the interception CA, and so opens its own TLS
 	// connection to the dependency.
 	if config.Config.TLSInterceptEnabled() {
-		p := flags.UpstreamSkipVerifyParameter(108)
+		p := flags.UpstreamSkipVerifyParameter(109)
 		p.Description = extutil.Ptr("L7 mode only: " + *p.Description)
 		params = append(params, p)
 	}
@@ -188,7 +192,7 @@ func tcpResetParameters() []action_kit_api.ActionParameter {
 // l7AttackLocalhostParameter is the dependency faults' localhost opt-in; it
 // only applies to the proxy, i.e. L7 mode.
 func l7AttackLocalhostParameter() action_kit_api.ActionParameter {
-	p := attackLocalhostParameter(107)
+	p := attackLocalhostParameter(108)
 	p.Label = "Attack Localhost Traffic (L7 mode)"
 	p.Description = extutil.Ptr("L7 mode only: " + *p.Description)
 	return p
