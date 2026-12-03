@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -170,7 +171,7 @@ func tcpResetParameters() []action_kit_api.ActionParameter {
 			Type: action_kit_api.ActionParameterTypeStringArray, Required: extutil.Ptr(false), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter), Order: extutil.Ptr(105),
 		},
 		{
-			Name: "excludePort", Label: "Exclude Ports", Description: extutil.Ptr("Packet-level mode only: exclude traffic to/from these ports or port ranges (e.g. 22 or 8000-8100), whatever the address. Excludes take precedence over includes. Prefer port ranges over long lists of single ports: every entry adds network rules, and too many make the attack fail."),
+			Name: "excludePort", Label: "Exclude Ports", Description: extutil.Ptr("Packet-level mode only: exclude traffic to/from these ports or port ranges (e.g. 22 or 8000-8100), whatever the address. Excludes take precedence over includes. Prefer port ranges over long lists of single ports: every entry adds network rules, and too many make the attack fail. Ranges within 32768-60999 also spare outgoing connections whose local port falls into them."),
 			Type: action_kit_api.ActionParameterTypeStringArray, Required: extutil.Ptr(false), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter), Order: extutil.Ptr(106),
 		},
 		{
@@ -214,7 +215,37 @@ func (a *networkTcpResetAction) Prepare(ctx context.Context, state *NetworkTcpRe
 	}
 	l7Request := request
 	l7Request.Config = l7ResetConfig(request.Config)
-	return a.l7.Prepare(ctx, &state.Dependency, l7Request)
+	result, err := a.l7.Prepare(ctx, &state.Dependency, l7Request)
+	if err == nil && result != nil {
+		if ignored := packetLevelOnlyParametersSet(request.Config); len(ignored) > 0 {
+			var messages action_kit_api.Messages
+			if result.Messages != nil {
+				messages = *result.Messages
+			}
+			messages = append(messages, action_kit_api.Message{
+				Level:   extutil.Ptr(action_kit_api.Warn),
+				Message: fmt.Sprintf("Ignored at L7, as only the packet-level reset supports them: %s.", strings.Join(ignored, ", ")),
+			})
+			result.Messages = &messages
+		}
+	}
+	return result, err
+}
+
+// packetLevelOnlyParametersSet returns the labels of the set parameters that the L7 reset does not support, so the
+// user learns that they have no effect.
+func packetLevelOnlyParametersSet(cfg map[string]interface{}) []string {
+	var labels []string
+	for _, p := range []struct{ name, label string }{
+		{"excludeHostname", "Exclude Hostnames"},
+		{"excludePort", "Exclude Ports"},
+		{"networkInterface", "Network Interface"},
+	} {
+		if slices.ContainsFunc(extutil.ToStringArray(cfg[p.name]), func(v string) bool { return strings.TrimSpace(v) != "" }) {
+			labels = append(labels, p.label)
+		}
+	}
+	return labels
 }
 
 // l7ResetConfig adapts the reset action's config to the dependency engine. The
