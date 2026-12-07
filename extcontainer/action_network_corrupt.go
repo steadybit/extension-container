@@ -63,7 +63,7 @@ func getNetworkCorruptPackagesDescription() action_kit_api.ActionDescription {
 				Required:    new(false),
 				Advanced:    new(true),
 				Group:       new(groupTrafficFilter),
-				Order:       new(106),
+				Order:       new(107),
 			},
 		),
 	}

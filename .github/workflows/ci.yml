@@ -18,47 +18,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  e2e-tests:
-    name: E2E Tests (${{ matrix.e2e-runtime }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        e2e-runtime: ['docker', 'containerd', 'cri-o']
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Remove non-semver tags (from helmchart) for goreleaser to work properly
-        run: |
-          git tag -d $(git tag -l | grep -v "^v[0-9]*.[0-9]*.[0-9]*")
-
-      - uses: actions/setup-go@v7
-        with:
-          go-version: '1.26'
-          check-latest: true
-
-      - name: Audit
-        run: |
-          make prepare_audit
-          go mod download
-          env "E2E_RUNTIMES=${{ matrix.e2e-runtime }}" make e2e-test
-
-      - name: Upload test coverage
-        uses: actions/upload-artifact@v7
-        with:
-          name: e2e-coverage-${{ matrix.e2e-runtime }}
-          path: e2e/e2e-coverage-*.out
-          if-no-files-found: error
-          retention-days: 3
-
   extension-ci:
     uses: steadybit/extension-kit/.github/workflows/reusable-extension-ci.yml@main # NOSONAR githubactions:S7637 - our own action
-    needs: [e2e-tests]
     with:
+      # The E2E tests run in parallel with the image build; the audit waits for them.
+      e2e_runtimes: '["docker", "containerd", "cri-o"]'
+      run_make_prepare_audit: true
       build_linux_packages: true
       VERSION_BUMPER_APPID: ${{ vars.GH_APP_STEADYBIT_APP_ID }}
       restart_test_environments: true
