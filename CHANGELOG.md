@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.11.2
+
+- fix: ignore the downloaded runc and crun so the release build sees a clean git tree
+
 ## v1.11.1
 
 - build(deps): bump k8s.io/api from 0.37.2 to 0.37.3
