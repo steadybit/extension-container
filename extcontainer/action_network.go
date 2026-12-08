@@ -303,7 +303,7 @@ func (a *networkAction) Start(ctx context.Context, state *NetworkActionState) (*
 		var toomany *netfault.ErrTooManyTcCommands
 		if errors.As(err, &toomany) {
 			return &result, extension_kit.ExtensionError{
-				Title:  "Network attack not applied: too many tc commands.",
+				Title:  "Network attack not applied: too many tc commands",
 				Detail: extutil.Ptr(toomany.Error()),
 			}
 		}

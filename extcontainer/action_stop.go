@@ -134,7 +134,7 @@ func (a *stopAction) Status(_ context.Context, state *StopActionState) (*action_
 		return &action_kit_api.StatusResult{
 			Completed: true,
 			Messages:  &messages,
-		}, extension_kit.ToError(fmt.Sprintf("Failed to stop container %s.", state.TargetLabel), err)
+		}, extension_kit.ToError(fmt.Sprintf("Failed to stop container %s", state.TargetLabel), err)
 	} else if completed {
 		messages = append(messages, action_kit_api.Message{
 			Level:   extutil.Ptr(action_kit_api.Info),
