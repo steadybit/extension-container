@@ -15,3 +15,7 @@ dist/
 .DS_Store
 
 .idea
+
+# downloaded into the build context by the Dockerfile
+/runc
+/crun
