@@ -59,7 +59,7 @@ func (a *fillDiskAction) NewEmptyState() FillDiskActionState {
 func (a *fillDiskAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.fill_disk", BaseActionID),
-		Label:       "Fill Disk",
+		Label:       "Fill disk",
 		Description: "Fills the disk of the container for the given duration.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(fillDiskIcon),
@@ -106,7 +106,7 @@ func (a *fillDiskAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "size",
-				Label:        "Fill Value (depending on Mode)",
+				Label:        "Fill value (depending on mode)",
 				Description:  new("Depending on the mode, specify the percentage or megabytes to use."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("500"),
@@ -115,7 +115,7 @@ func (a *fillDiskAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "path",
-				Label:        "File Destination",
+				Label:        "File destination",
 				Description:  new("Where to temporarily write the file for filling the disk. It will be cleaned up afterwards."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("/tmp"),
@@ -145,7 +145,7 @@ func (a *fillDiskAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "blocksize",
-				Label:        "Block Size (in MBytes) of the File to Write for method `Over Time`",
+				Label:        "Block size (in MBytes) of the file to write for method `Over time`",
 				Description:  new("Define the block size for writing the file with the dd command. If the block size is larger than the fill value, the fill value will be used as block size."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("5"),
@@ -158,7 +158,7 @@ func (a *fillDiskAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "failOnOomKill",
-				Label:        "Fail on OOM Kill",
+				Label:        "Fail on OOM kill",
 				Description:  new("Should an OOM kill be considered a failure?"),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),
@@ -288,7 +288,7 @@ func (a *fillDiskAction) Status(ctx context.Context, state *FillDiskActionState)
 	var exitErr *exec.ExitError
 	if errors.As(err, &exitErr) {
 		exitCode := exitErr.ExitCode()
-		log.Debug().Err(err).Msgf("fill disk exited unexpectedly with exit code %d", exitCode)
+		log.Debug().Err(err).Msgf("Fill disk exited unexpectedly with exit code %d", exitCode)
 
 		if len(exitErr.Stderr) > 0 {
 			errMessage = fmt.Sprintf("%s\n%s", exitErr.Error(), string(exitErr.Stderr))
@@ -308,7 +308,7 @@ func (a *fillDiskAction) Status(ctx context.Context, state *FillDiskActionState)
 					},
 					Summary: &action_kit_api.Summary{
 						Level: action_kit_api.SummaryLevelWarning,
-						Text:  "fill disk exited unexpectedly, target container stopped",
+						Text:  "Fill disk exited unexpectedly, target container stopped",
 					},
 				}, nil
 			}
@@ -325,7 +325,7 @@ func (a *fillDiskAction) Status(ctx context.Context, state *FillDiskActionState)
 				},
 				Summary: &action_kit_api.Summary{
 					Level: action_kit_api.SummaryLevelWarning,
-					Text:  "fill disk exited unexpectedly",
+					Text:  "Fill disk exited unexpectedly",
 				},
 			}, nil
 		}

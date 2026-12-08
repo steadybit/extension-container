@@ -22,7 +22,7 @@ func NewStressMemoryContainerAction(r ociruntime.OciRuntime, c types.Client) act
 func getStressMemoryDescription() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.stress_mem", BaseActionID),
-		Label:       "Stress Memory",
+		Label:       "Stress memory",
 		Description: "Stresses memory in the container cgroup for the given duration.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(stressMemoryIcon),
@@ -37,7 +37,7 @@ func getStressMemoryDescription() action_kit_api.ActionDescription {
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "percentage",
-				Label:        "Load on Container Memory",
+				Label:        "Load on container memory",
 				Description:  new("How much of the total container memory should be allocated?"),
 				Type:         action_kit_api.ActionParameterTypePercentage,
 				DefaultValue: new("80"),
@@ -56,7 +56,7 @@ func getStressMemoryDescription() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "failOnOomKill",
-				Label:        "Fail on OOM Kill",
+				Label:        "Fail on OOM kill",
 				Description:  new("Should an OOM kill be considered a failure?"),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("false"),

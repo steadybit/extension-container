@@ -83,27 +83,27 @@ func (d *containerDiscovery) DescribeAttributes() []discovery_kit_api.AttributeD
 	return []discovery_kit_api.AttributeDescription{
 		{
 			Attribute: "container.name",
-			Label:     discovery_kit_api.PluralLabel{One: "Container Name", Other: "Container Names"},
+			Label:     discovery_kit_api.PluralLabel{One: "Container name", Other: "Container names"},
 		},
 		{
 			Attribute: "container.host",
-			Label:     discovery_kit_api.PluralLabel{One: "Container Host", Other: "Container Hosts"},
+			Label:     discovery_kit_api.PluralLabel{One: "Container host", Other: "Container hosts"},
 		},
 		{
 			Attribute: "container.image",
-			Label:     discovery_kit_api.PluralLabel{One: "Container Image", Other: "Container Images"},
+			Label:     discovery_kit_api.PluralLabel{One: "Container image", Other: "Container images"},
 		},
 		{
 			Attribute: "container.image.registry",
-			Label:     discovery_kit_api.PluralLabel{One: "Container Image Registry", Other: "Container Image Registries"},
+			Label:     discovery_kit_api.PluralLabel{One: "Container image registry", Other: "Container image registries"},
 		},
 		{
 			Attribute: "container.image.repository",
-			Label:     discovery_kit_api.PluralLabel{One: "Container Image Repository", Other: "Container Image Repositories"},
+			Label:     discovery_kit_api.PluralLabel{One: "Container image repository", Other: "Container image repositories"},
 		},
 		{
 			Attribute: "container.image.tag",
-			Label:     discovery_kit_api.PluralLabel{One: "Container Image Tag", Other: "Container Image Tags"},
+			Label:     discovery_kit_api.PluralLabel{One: "Container image tag", Other: "Container image tags"},
 		},
 		{
 			Attribute: "container.id",
@@ -115,11 +115,11 @@ func (d *containerDiscovery) DescribeAttributes() []discovery_kit_api.AttributeD
 		},
 		{
 			Attribute: "container.engine",
-			Label:     discovery_kit_api.PluralLabel{One: "Container Engine", Other: "Container Engines"},
+			Label:     discovery_kit_api.PluralLabel{One: "Container engine", Other: "Container engines"},
 		},
 		{
 			Attribute: "container.engine.version",
-			Label:     discovery_kit_api.PluralLabel{One: "Container Engine Version", Other: "Container Engine Versions"},
+			Label:     discovery_kit_api.PluralLabel{One: "Container engine version", Other: "Container engine versions"},
 		},
 	}
 }

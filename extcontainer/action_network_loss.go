@@ -29,7 +29,7 @@ func NewNetworkPackageLossContainerAction(r ociruntime.OciRuntime, client types.
 func getNetworkPackageLossDescription() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.network_package_loss", BaseActionID),
-		Label:       "Drop Outgoing Traffic",
+		Label:       "Drop outgoing traffic",
 		Description: "Cause packet loss for outgoing network traffic (egress).",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(lossIcon),
@@ -46,7 +46,7 @@ func getNetworkPackageLossDescription() action_kit_api.ActionDescription {
 			commonNetworkParameters,
 			action_kit_api.ActionParameter{
 				Name:         "networkLoss",
-				Label:        "Network Loss",
+				Label:        "Network loss",
 				Description:  new("How much of the traffic should be lost?"),
 				Type:         action_kit_api.ActionParameterTypePercentage,
 				DefaultValue: new("70"),
@@ -55,8 +55,8 @@ func getNetworkPackageLossDescription() action_kit_api.ActionDescription {
 			},
 			action_kit_api.ActionParameter{
 				Name:        "networkInterface",
-				Label:       "Network Interface",
-				Description: new("Target Network Interface which should be affected. All if none specified."),
+				Label:       "Network interface",
+				Description: new("Target network interface which should be affected. All if none specified."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Required:    new(false),
 				Advanced:    new(true),

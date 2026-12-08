@@ -54,15 +54,15 @@ func getStressIoDescription() action_kit_api.ActionDescription {
 				MaxValue:     new(100),
 				Options: &[]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
-						Label: "read/write and flush",
+						Label: "Read/write and flush",
 						Value: string(ModeReadWriteAndFlush),
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "read/write only",
+						Label: "Read/write only",
 						Value: string(ModeReadWrite),
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "flush only",
+						Label: "Flush only",
 						Value: string(ModeFlush),
 					},
 				},
@@ -88,7 +88,7 @@ func getStressIoDescription() action_kit_api.ActionDescription {
 			{
 				Name:         "path",
 				Label:        "Path",
-				Description:  new("Path where the IO should be inflicted"),
+				Description:  new("Path where the IO should be inflicted."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("/"),
 				Required:     new(true),

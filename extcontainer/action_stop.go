@@ -53,8 +53,8 @@ func (a *stopAction) NewEmptyState() StopActionState {
 func (a *stopAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.stop", BaseActionID),
-		Label:       "Stop Container",
-		Description: "Stops or kills the Container",
+		Label:       "Stop container",
+		Description: "Stops or kills the container.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(stopIcon),
 		TargetSelection: &action_kit_api.TargetSelection{

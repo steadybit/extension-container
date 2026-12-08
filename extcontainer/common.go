@@ -41,23 +41,23 @@ const (
 var (
 	targetSelectionTemplates = []action_kit_api.TargetSelectionTemplate{
 		{
-			Label:       "host and name",
-			Description: new("Find container by the host and the container name."),
+			Label:       "Host and name",
+			Description: new("Find container by the host and the container name"),
 			Query:       "container.host=\"\" and container.name=\"\"",
 		},
 		{
-			Label:       "kubernetes deployment",
-			Description: new("Find container by kubernetes deployment."),
+			Label:       "Kubernetes deployment",
+			Description: new("Find container by Kubernetes deployment"),
 			Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.deployment=\"\"",
 		},
 		{
-			Label:       "kubernetes statefulset",
-			Description: new("Find container by kubernetes statefulset."),
+			Label:       "Kubernetes StatefulSet",
+			Description: new("Find container by Kubernetes StatefulSet"),
 			Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.statefulset=\"\"",
 		},
 		{
-			Label:       "kubernetes daemonset",
-			Description: new("Find container by kubernetes daemonset."),
+			Label:       "Kubernetes DaemonSet",
+			Description: new("Find container by Kubernetes DaemonSet"),
 			Query:       "k8s.cluster-name=\"\" and k8s.namespace=\"\" and k8s.daemonset=\"\"",
 		},
 	}

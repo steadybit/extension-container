@@ -59,7 +59,7 @@ func (a *fillMemoryAction) NewEmptyState() FillMemoryActionState {
 func (a *fillMemoryAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.fill_mem", BaseActionID),
-		Label:       "Fill Memory",
+		Label:       "Fill memory",
 		Description: "Fills the memory of the container for the given duration.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(fillMemoryIcon),
@@ -86,7 +86,7 @@ func (a *fillMemoryAction) Describe() action_kit_api.ActionDescription {
 				Label: "Mode",
 				Description: new("*Fill and meet specified usage:* Fill up the memory until the desired usage is met. Memory allocation will be adjusted constantly to meet the target." +
 					"\n\n" +
-					"*Fill the specified amount:* Allocate and hold the specified amount of Memory."),
+					"*Fill the specified amount:* Allocate and hold the specified amount of memory."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: extutil.Ptr(string(memfill.ModeUsage)),
 				Required:     new(true),
@@ -132,7 +132,7 @@ func (a *fillMemoryAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "failOnOomKill",
-				Label:        "Fail on OOM Kill",
+				Label:        "Fail on OOM kill",
 				Description:  new("Should an OOM kill be considered a failure?"),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("false"),

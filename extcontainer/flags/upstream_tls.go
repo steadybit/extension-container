@@ -30,7 +30,7 @@ const UpstreamSkipVerifyParameterName = "upstreamInsecureSkipVerify"
 func UpstreamSkipVerifyParameter(order int) action_kit_api.ActionParameter {
 	return action_kit_api.ActionParameter{
 		Name:        UpstreamSkipVerifyParameterName,
-		Label:       "Skip Dependency Certificate Verification",
+		Label:       "Skip dependency certificate verification",
 		Description: extutil.Ptr("Unsafe, test environments only: forward intercepted HTTPS requests to the dependency without verifying its certificate, e.g. a self-signed or private-CA one."),
 		Type:        action_kit_api.ActionParameterTypeBoolean, DefaultValue: extutil.Ptr("false"), Required: extutil.Ptr(true), Order: extutil.Ptr(order),
 	}
@@ -119,7 +119,7 @@ func UpstreamTLSMessages(opts proxyfault.Opts, validCAs, invalidCAs []string) ac
 	if len(validCAs) == 0 {
 		msgs = append(msgs, action_kit_api.Message{
 			Level:   extutil.Ptr(action_kit_api.Warn),
-			Message: "Only public CAs verify the dependencies' certificates: no custom CA is configured (SSL_CERT_DIR / SSL_CERT_FILE). Forwarded HTTPS requests to a dependency with a private-CA certificate get a 502; configure its CA, or turn on Skip Dependency Certificate Verification.",
+			Message: "Only public CAs verify the dependencies' certificates: no custom CA is configured (SSL_CERT_DIR / SSL_CERT_FILE). Forwarded HTTPS requests to a dependency with a private-CA certificate get a 502; configure its CA, or turn on 'Skip dependency certificate verification'.",
 		})
 	}
 	return msgs
@@ -140,7 +140,7 @@ func UpstreamErrorTip(opts proxyfault.Opts, validCAs []string, upstreamErrors in
 	}
 	return &action_kit_api.Message{
 		Level: extutil.Ptr(action_kit_api.Warn),
-		Message: fmt.Sprintf("The proxy failed to forward %d time(s): it couldn't connect, or couldn't verify the dependency's certificate. %s: configure its CA (SSL_CERT_DIR / SSL_CERT_FILE), or turn on Skip Dependency Certificate Verification.",
+		Message: fmt.Sprintf("The proxy failed to forward %d time(s): it couldn't connect, or couldn't verify the dependency's certificate. %s: configure its CA (SSL_CERT_DIR / SSL_CERT_FILE), or turn on 'Skip dependency certificate verification'.",
 			upstreamErrors, tip),
 	}
 }
