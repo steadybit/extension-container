@@ -24,7 +24,7 @@ our [Reliability Hub](https://hub.steadybit.com/extension/com.steadybit.extensio
 | `STEADYBIT_EXTENSION_DISCOVERY_ATTRIBUTES_EXCLUDES` | `discovery.attributes.excludes`                              | List of Target Attributes which will be excluded during discovery. Checked by key equality and supporting trailing "*"     | false    |         |
 | `STEADYBIT_EXTENSION_HOSTNAME`                      |                                                              | Optional hostname for the targets to be reported. If not given will be read from the UTS namespace of the init process     | false    |         |
 | `STEADYBIT_EXTENSION_NETWORK_STRICT_ROOT_QDISC`     |                                                              | When `true`, network attacks refuse interfaces whose root qdisc isn't `noqueue` (e.g. the kernel default `mq` on `hostNetwork` pods of multi-queue cloud nodes). When `false`, the attack replaces kernel-default root qdiscs (`mq`, `pfifo_fast`, `fq_codel`, `fq`) and restores the snapshotted qdisc tree on revert. User- or CNI-installed root qdiscs (e.g. `htb`, `cake`) are always refused. Set via `extraEnv`. | false    | `true`  |
-| `STEADYBIT_EXTENSION_TLS_INTERCEPT_CA_CERT`         | `tlsIntercept.existingSecret`                                | PEM CA certificate enabling 'Intercept Outgoing HTTP Request' to synthesize responses for **HTTPS** dependencies, 'Slow Outgoing HTTP(s) Dependency' to delay each HTTPS request, and the L7 mode of 'Reset TCP/HTTP(s) Connection' to reset each HTTPS request. Test environments only — see below. | no      |         |
+| `STEADYBIT_EXTENSION_TLS_INTERCEPT_CA_CERT`         | `tlsIntercept.existingSecret`                                | PEM CA certificate enabling 'Intercept outgoing HTTP request' to synthesize responses for **HTTPS** dependencies, 'Slow outgoing HTTP(s) dependency' to delay each HTTPS request, and the L7 mode of 'Reset TCP/HTTP(s) connection' to reset each HTTPS request. Test environments only — see below. | no      |         |
 | `STEADYBIT_EXTENSION_TLS_INTERCEPT_CA_KEY`          | `tlsIntercept.existingSecret`                                | PEM private key matching the CA certificate.                                                                              | no      |         |
 
 Beyond the settings above, this extension supports the configuration common to all Steadybit
@@ -69,7 +69,7 @@ Optional:
 Detailed information about agent and extension installation in kubernetes can also be found in
 our [documentation](https://docs.steadybit.com/install-and-configure/install-agent/install-on-kubernetes).
 
-#### Recommended (via agent helm chart)
+#### Recommended (via agent Helm chart)
 
 All extensions provide a helm chart that is also integrated in the
 [helm-chart](https://github.com/steadybit/helm-charts/tree/main/charts/steadybit-agent) of the agent.
@@ -87,7 +87,7 @@ the [helm-chart](https://github.com/steadybit/extension-container/blob/main/char
 of the
 extension.
 
-#### Alternative (via own helm chart)
+#### Alternative (via own Helm chart)
 
 If you need more control, you can install the extension via its
 dedicated [helm-chart](https://github.com/steadybit/extension-container/blob/main/charts/steadybit-extension-container).
@@ -105,7 +105,7 @@ helm upgrade steadybit-extension-container \
     steadybit-extension-container/steadybit-extension-container
 ```
 
-### Linux Package
+### Linux package
 
 Please use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
@@ -127,12 +127,12 @@ non-root user on a read-only root file-system and will, by default, if deployed 
 
 In order to execute certain actions the extension needs extended capabilities, see details below.
 
-### Discovery / State attacks
+### Discovery / state attacks
 
 For discovery and executing state attacks, such as stop or pause container, the extension needs access to the container
 runtime socket.
 
-### Resource Attacks
+### Resource attacks
 
 The resource attacks are starting processes in the target containers cgroup/namespaces using [runc (APL2.0)](https://github.com/opencontainers/runc) for this
 the following capabilities are needed: `CAP_SYS_CHROOT`, `CAP_SYS_ADMIN`, `CAP_SYS_PTRACE`, `CAP_NET_BIND_SERVICE`, `CAP_DAC_OVERRIDE`, `CAP_SETUID`,
@@ -148,7 +148,7 @@ For the fill memory [memfill (MIT)](https://github.com/steadybit/memfill) is use
 
 All needed binaries are included in the extension container image.
 
-### Network Attacks
+### Network attacks
 
 The network attacks are starting processes in the target containers network namespaces using [runc (APL2.0)](https://github.com/opencontainers/runc) for this
 the following capabilities are needed: `CAP_NET_ADMIN`, `CAP_NET_RAW`, `CAP_BPF`, `CAP_SYS_CHROOT`, `CAP_SYS_ADMIN`, `CAP_SYS_PTRACE`, `CAP_NET_BIND_SERVICE`, `CAP_DAC_OVERRIDE`,
@@ -194,7 +194,7 @@ extension in privileged mode (this also flips the managed `SecurityContextConstr
 --set privileged=true
 ```
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 
@@ -217,12 +217,12 @@ it cannot, the request gets a `502` from the proxy itself: the TLS handshake to
 the dependency is aborted, so the dependency never sees the request, and it is
 not counted as a fault.
 
-The same CA lets `Slow Outgoing HTTP(s) Dependency` delay **each** HTTPS
+The same CA lets `Slow outgoing HTTP(s) dependency` delay **each** HTTPS
 request, with **Percentage** per request. Without it, HTTPS connections are not
 decrypted, so the delay is decided once per connection and applies only before
 its first request.
 
-It also lets the L7 mode of `Reset TCP/HTTP(s) Connection` reset **each** HTTPS
+It also lets the L7 mode of `Reset TCP/HTTP(s) connection` reset **each** HTTPS
 request, with **Percentage** per request: on HTTP/2 the request's stream is
 reset and the connection stays open, on HTTP/1.1 the connection is closed.
 Most HTTP/1.1 clients silently resend a request whose reused connection closed
@@ -276,7 +276,7 @@ extraEnv:
 ```
 
 For test environments, an experiment can forward without verifying the
-dependency at all: enable **Skip Dependency Certificate Verification** in the
+dependency at all: enable **Skip dependency certificate verification** in the
 attack's advanced settings. It applies to that experiment only;
 `STEADYBIT_EXTENSION_INSECURE_SKIP_VERIFY` does not affect the proxy.
 
