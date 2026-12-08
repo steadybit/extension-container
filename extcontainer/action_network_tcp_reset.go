@@ -209,7 +209,8 @@ func (a *networkTcpResetAction) Prepare(ctx context.Context, state *NetworkTcpRe
 	// rather than in the schema, since packet-level mode allows an empty hostname.
 	if len(extutil.ToStringArray(request.Config["hostname"])) == 0 {
 		return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
-			Title:  "L7 reset needs at least one hostname to select the dependency (TLS SNI / HTTP Host). Add a hostname, or turn off 'Reset at L7 by hostname' to reset by IP/port at the packet level.",
+			Title:  "L7 reset needs a hostname",
+			Detail: new("L7 reset needs at least one hostname to select the dependency (TLS SNI / HTTP Host). Add a hostname, or turn off 'Reset at L7 by hostname' to reset by IP/port at the packet level."),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		}}, nil
 	}
@@ -279,7 +280,7 @@ func (a *networkTcpResetAction) Status(ctx context.Context, state *NetworkTcpRes
 	return &action_kit_api.StatusResult{
 		Completed: false,
 		Messages: extutil.Ptr(action_kit_api.Messages{{
-			Message:   "Per-hostname statistics are collected only in L7 mode (enable **Reset at L7 by hostname**). Packet-level TCP reset does not report per-connection statistics.",
+			Message:   "Per-hostname statistics are collected only in L7 mode (enable **Reset at L7 by hostname (SNI/Host)**). Packet-level TCP reset does not report per-connection statistics.",
 			Timestamp: extutil.Ptr(time.Now()),
 			Type:      extutil.Ptr(dependencyStatsMessageType),
 		}}),

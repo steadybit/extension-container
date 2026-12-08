@@ -217,7 +217,7 @@ func (a *fillDiskAction) Prepare(ctx context.Context, state *FillDiskActionState
 
 	processInfo, err := getProcessInfoForContainer(ctx, a.ociRuntime, RemovePrefix(state.ContainerID), specs.PIDNamespace)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to prepare fill disk settings.", err)
+		return nil, extension_kit.ToError("Failed to prepare fill disk settings", err)
 	}
 
 	state.Sidecar = diskfill.SidecarOpts{
@@ -303,7 +303,7 @@ func (a *fillDiskAction) Status(ctx context.Context, state *FillDiskActionState)
 					Messages: &[]action_kit_api.Message{
 						{
 							Level:   extutil.Ptr(action_kit_api.Warn),
-							Message: fmt.Sprintf("fill disk exited unexpectedly, target container stopped: %s", errMessage),
+							Message: fmt.Sprintf("Fill disk exited unexpectedly, target container stopped: %s", errMessage),
 						},
 					},
 					Summary: &action_kit_api.Summary{
@@ -320,7 +320,7 @@ func (a *fillDiskAction) Status(ctx context.Context, state *FillDiskActionState)
 				Messages: &[]action_kit_api.Message{
 					{
 						Level:   extutil.Ptr(action_kit_api.Warn),
-						Message: fmt.Sprintf("fill disk exited unexpectedly: %s", errMessage),
+						Message: fmt.Sprintf("Fill disk exited unexpectedly: %s", errMessage),
 					},
 				},
 				Summary: &action_kit_api.Summary{

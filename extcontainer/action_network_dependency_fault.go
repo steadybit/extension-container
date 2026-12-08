@@ -343,7 +343,8 @@ func (a *dependencyFaultAction) Prepare(ctx context.Context, state *DependencyFa
 	// early with a clear message rather than silently passing 443 traffic through.
 	if a.spec.cleartextHTTPOnly && !config.Config.TLSInterceptEnabled() && slices.Contains(opts.Ports, uint16(443)) {
 		return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
-			Title:  "'Intercept Outgoing HTTP Request' synthesizes an HTTP response, which works on cleartext HTTP only — port 443 (HTTPS/TLS) can't be modified without terminating TLS. Remove 443 from the ports, or use 'Slow Outgoing HTTP(s) Dependency' or the L7 mode of 'Reset TCP/HTTP(s) Connection' for HTTPS dependencies.",
+			Title:  "Port 443 can't be intercepted",
+			Detail: new("'Intercept outgoing HTTP request' synthesizes an HTTP response, which works on cleartext HTTP only — port 443 (HTTPS/TLS) can't be modified without terminating TLS. Remove 443 from the ports, or use 'Slow Outgoing HTTP(s) Dependency' or the L7 mode of 'Reset TCP/HTTP(s) Connection' for HTTPS dependencies."),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		}}, nil
 	}
@@ -362,13 +363,15 @@ func (a *dependencyFaultAction) Prepare(ctx context.Context, state *DependencyFa
 	if isUsingHostNetwork(processInfo.Namespaces) {
 		if config.Config.DisallowHostNetwork {
 			return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
-				Title:  "Container is using host network. This is disallowed by your system administrators.",
+				Title:  "Container is using host network",
+				Detail: new("This is disallowed by your system administrators."),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			}}, nil
 		}
 		if extutil.ToBool(request.Config["failOnHostNetwork"]) {
 			return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
-				Title:  "Container is using host network and failOnHostNetwork = true.",
+				Title:  "Container is using host network",
+				Detail: new("The action is configured to fail on host network (failOnHostNetwork = true)."),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			}}, nil
 		}
@@ -394,7 +397,8 @@ func (a *dependencyFaultAction) Prepare(ctx context.Context, state *DependencyFa
 	reserved, conflictWith := reserveDependencyFaultHandle(state.ExecutionId, processInfo, opts)
 	if conflictWith != "" {
 		return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
-			Title:  "Another dependency fault is already active on this target's network namespace with an overlapping port/CIDR scope. Two overlapping dependency faults on the same target don't stack — the first one wins. Stop it first, or scope this fault to different ports or CIDRs.",
+			Title:  "Overlapping dependency fault already active",
+			Detail: new("Another dependency fault is already active on this target's network namespace with an overlapping port/CIDR scope. Two overlapping dependency faults on the same target don't stack — the first one wins. Stop it first, or scope this fault to different ports or CIDRs."),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		}}, nil
 	}

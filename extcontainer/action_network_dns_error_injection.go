@@ -98,7 +98,8 @@ func (a *dnsErrorInjectionAction) Prepare(ctx context.Context, state *DNSErrorIn
 		if config.Config.DisallowHostNetwork {
 			return &action_kit_api.PrepareResult{
 				Error: &action_kit_api.ActionKitError{
-					Title:  "Container is using host network. This is disallowed by your system administrators.",
+					Title:  "Container is using host network",
+					Detail: new("This is disallowed by your system administrators."),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				},
 			}, nil
@@ -106,7 +107,8 @@ func (a *dnsErrorInjectionAction) Prepare(ctx context.Context, state *DNSErrorIn
 		if extutil.ToBool(request.Config["failOnHostNetwork"]) {
 			return &action_kit_api.PrepareResult{
 				Error: &action_kit_api.ActionKitError{
-					Title:  "Container is using host network and failOnHostNetwork = true.",
+					Title:  "Container is using host network",
+					Detail: new("The action is configured to fail on host network (failOnHostNetwork = true)."),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				},
 			}, nil

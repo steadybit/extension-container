@@ -169,7 +169,7 @@ func (a *fillMemoryAction) Prepare(ctx context.Context, state *FillMemoryActionS
 
 	processInfo, err := getProcessInfoForContainer(ctx, a.ociRuntime, RemovePrefix(state.ContainerID), specs.PIDNamespace)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to prepare fill memory settings.", err)
+		return nil, extension_kit.ToError("Failed to prepare fill memory settings", err)
 	}
 
 	state.TargetProcess = processInfo
@@ -221,7 +221,7 @@ func (a *fillMemoryAction) Status(ctx context.Context, state *FillMemoryActionSt
 			Messages: &[]action_kit_api.Message{
 				{
 					Level:   extutil.Ptr(action_kit_api.Info),
-					Message: fmt.Sprintf("fill memory for container %s stopped", state.TargetLabel),
+					Message: fmt.Sprintf("Fill memory for container %s stopped", state.TargetLabel),
 				},
 			},
 		}, nil
