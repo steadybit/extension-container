@@ -304,11 +304,10 @@ func (a *networkAction) Start(ctx context.Context, state *NetworkActionState) (*
 		}
 		var toomany *netfault.ErrTooManyTcCommands
 		if errors.As(err, &toomany) {
-			result.Messages = new(append(*result.Messages, action_kit_api.Message{
-				Level:   extutil.Ptr(action_kit_api.Error),
-				Message: toomany.Error(),
-			}))
-			return &result, nil
+			return &result, extension_kit.ExtensionError{
+				Title:  "Network attack not applied: too many tc commands",
+				Detail: extutil.Ptr(toomany.Error()),
+			}
 		}
 		return &result, extension_kit.ToError("Failed to apply network settings", err)
 	}

@@ -4,6 +4,18 @@
 
 - fix: sentence case for action names, parameter labels and groups, prefill queries, attribute labels, widget titles and error titles, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md). Long error titles are split into a short title and a detail.
 
+## v1.11.2
+
+- fix: ignore the downloaded runc and crun so the release build sees a clean git tree
+
+## v1.11.1
+
+- build(deps): bump k8s.io/api from 0.37.2 to 0.37.3
+- build(deps): bump k8s.io/client-go from 0.37.2 to 0.37.3
+- chore(deps): update action_kit_commons to v1.16.4
+- chore(deps): update discovery_kit_sdk to v1.6.0
+- ci: build the image in parallel with the E2E tests, with a cacheable Dockerfile (#593)
+
 ## v1.11.0
 
 - chore(deps): bump action-kit commons to v1.16.2 and SDK to v1.4.2 (#587)
