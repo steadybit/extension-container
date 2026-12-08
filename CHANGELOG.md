@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: sentence case for action names, parameter labels and groups, prefill queries, attribute labels, widget titles and error titles, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md). Long error titles are split into a short title and a detail.
+
 ## v1.11.0
 
 - chore(deps): bump action-kit commons to v1.16.2 and SDK to v1.4.2 (#587)
