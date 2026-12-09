@@ -344,7 +344,7 @@ func (a *dependencyFaultAction) Prepare(ctx context.Context, state *DependencyFa
 	if a.spec.cleartextHTTPOnly && !config.Config.TLSInterceptEnabled() && slices.Contains(opts.Ports, uint16(443)) {
 		return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
 			Title:  "Port 443 can't be intercepted",
-			Detail: new("'Intercept outgoing HTTP request' synthesizes an HTTP response, which works on cleartext HTTP only — port 443 (HTTPS/TLS) can't be modified without terminating TLS. Remove 443 from the ports, or use 'Slow Outgoing HTTP(s) Dependency' or the L7 mode of 'Reset TCP/HTTP(s) Connection' for HTTPS dependencies."),
+			Detail: new("'Intercept outgoing HTTP request' synthesizes an HTTP response, which works on cleartext HTTP only — port 443 (HTTPS/TLS) can't be modified without terminating TLS. Remove 443 from the ports, or use 'Slow outgoing HTTP(s) dependency' or the L7 mode of 'Reset TCP/HTTP(s) connection' for HTTPS dependencies."),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		}}, nil
 	}
