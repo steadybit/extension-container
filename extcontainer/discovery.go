@@ -60,7 +60,7 @@ func (d *containerDiscovery) DescribeTarget() discovery_kit_api.TargetDescriptio
 		Label: discovery_kit_api.PluralLabel{One: "Container", Other: "Containers"},
 
 		// Category for the targets to appear in
-		Category: new("basic"),
+		Category: new("Basic"),
 
 		// Specify attributes shown in table columns and to be used for sorting
 		Table: discovery_kit_api.Table{
