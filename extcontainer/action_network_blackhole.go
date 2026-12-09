@@ -33,7 +33,7 @@ func NewNetworkBlackholeContainerAction(r ociruntime.OciRuntime, client types.Cl
 func getNetworkBlackholeDescription() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.network_blackhole", BaseActionID),
-		Label:       "Block Traffic",
+		Label:       "Block traffic",
 		Description: "Blocks network traffic (incoming and outgoing).",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(blackHoleIcon),
@@ -49,7 +49,7 @@ func getNetworkBlackholeDescription() action_kit_api.ActionDescription {
 		Parameters: append(commonNetworkParameters,
 			action_kit_api.ActionParameter{
 				Name:         "blockLocalhost",
-				Label:        "Block Localhost Traffic",
+				Label:        "Block localhost traffic",
 				Description:  new("Also block matching traffic on the loopback interface (127.0.0.0/8, ::1), e.g. between two processes in the same container or between containers of the same pod. Combine with the include restrictions above, otherwise all localhost traffic is blocked."),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("false"),

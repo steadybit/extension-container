@@ -55,7 +55,7 @@ func (a *dnsErrorInjectionAction) NewEmptyState() DNSErrorInjectionState {
 func (a *dnsErrorInjectionAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.network_dns_error_injection", BaseActionID),
-		Label:       "DNS Error Injection",
+		Label:       "DNS error injection",
 		Description: "Inject DNS errors (NXDOMAIN/SERVFAIL/TIMEOUT) into DNS queries using eBPF.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(dnsErrorInjectIcon),
@@ -73,7 +73,7 @@ func (a *dnsErrorInjectionAction) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.MarkdownWidget{
 				Type:        action_kit_api.ComSteadybitWidgetMarkdown,
-				Title:       "DNS Error Injection Statistics",
+				Title:       "DNS error injection statistics",
 				MessageType: "dns_stats_markdown",
 				Append:      false,
 			},
@@ -98,7 +98,8 @@ func (a *dnsErrorInjectionAction) Prepare(ctx context.Context, state *DNSErrorIn
 		if config.Config.DisallowHostNetwork {
 			return &action_kit_api.PrepareResult{
 				Error: &action_kit_api.ActionKitError{
-					Title:  "Container is using host network. This is disallowed by your system administrators.",
+					Title:  "Container is using host network",
+					Detail: new("This is disallowed by your system administrators."),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				},
 			}, nil
@@ -106,7 +107,8 @@ func (a *dnsErrorInjectionAction) Prepare(ctx context.Context, state *DNSErrorIn
 		if extutil.ToBool(request.Config["failOnHostNetwork"]) {
 			return &action_kit_api.PrepareResult{
 				Error: &action_kit_api.ActionKitError{
-					Title:  "Container is using host network and failOnHostNetwork = true.",
+					Title:  "Container is using host network",
+					Detail: new("The action is configured to fail on host network (failOnHostNetwork = true)."),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				},
 			}, nil
@@ -208,7 +210,7 @@ func dnsErrorInjectionParameters() []action_kit_api.ActionParameter {
 		},
 		{
 			Name:         "dnsErrorType",
-			Label:        "DNS Error Type",
+			Label:        "DNS error type",
 			Description:  new("Which DNS errors to inject? Multiple types can be selected for random injection."),
 			Type:         action_kit_api.ActionParameterTypeStringArray,
 			DefaultValue: new("[\"NXDOMAIN\"]"),
@@ -222,7 +224,7 @@ func dnsErrorInjectionParameters() []action_kit_api.ActionParameter {
 		},
 		{
 			Name:        "hostname",
-			Label:       "DNS Hostnames",
+			Label:       "DNS hostnames",
 			Description: new("Restrict injection to DNS queries whose name matches one of these hostnames exactly (case-insensitive; IDN and underscores allowed, e.g. _dmarc.example.com). If empty, all queries on the matching DNS server ports/CIDRs are affected."),
 			Type:        action_kit_api.ActionParameterTypeStringArray,
 			Required:    new(false),
@@ -230,7 +232,7 @@ func dnsErrorInjectionParameters() []action_kit_api.ActionParameter {
 		},
 		{
 			Name:         "port",
-			Label:        "DNS Server Port",
+			Label:        "DNS server port",
 			Description:  new("Port (or range) the DNS server listens on (typically 53). Only DNS traffic to/from this port is intercepted."),
 			Type:         action_kit_api.ActionParameterTypeString,
 			DefaultValue: new("53"),
@@ -239,7 +241,7 @@ func dnsErrorInjectionParameters() []action_kit_api.ActionParameter {
 		},
 		{
 			Name:        "cidr",
-			Label:       "DNS Server CIDRs",
+			Label:       "DNS server CIDRs",
 			Description: new("IP CIDRs of the DNS server(s). Only queries destined for these IPs are affected. If empty, all DNS traffic on the matching port is affected."),
 			Type:        action_kit_api.ActionParameterTypeStringArray,
 			Required:    new(false),
@@ -247,7 +249,7 @@ func dnsErrorInjectionParameters() []action_kit_api.ActionParameter {
 		},
 		{
 			Name:         "failOnHostNetwork",
-			Label:        "Fail on Host Network",
+			Label:        "Fail on host network",
 			Description:  new("Should the action fail if the container is using host network?"),
 			Type:         action_kit_api.ActionParameterTypeBoolean,
 			DefaultValue: new("true"),

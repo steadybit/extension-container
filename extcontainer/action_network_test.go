@@ -1105,7 +1105,7 @@ func Test_mapToNetworkFilter_excludePort(t *testing.T) {
 
 func Test_packetLevelOnlyParametersSet(t *testing.T) {
 	require.Empty(t, packetLevelOnlyParametersSet(map[string]interface{}{"excludePort": []any{""}, "hostname": []any{"example.com"}}))
-	require.Equal(t, []string{"Exclude Hostnames", "Exclude Ports", "Network Interface"}, packetLevelOnlyParametersSet(map[string]interface{}{
+	require.Equal(t, []string{"Exclude hostnames", "Exclude ports", "Network interface"}, packetLevelOnlyParametersSet(map[string]interface{}{
 		"excludeHostname":  []any{"example.com"},
 		"excludePort":      []any{"22"},
 		"networkInterface": []any{"eth0"},

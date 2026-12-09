@@ -58,8 +58,8 @@ type dependencyFaultSpec struct {
 
 var latencyFaultSpec = dependencyFaultSpec{
 	id:          "network_dependency_latency",
-	label:       "Slow Outgoing HTTP(s) Dependency",
-	description: "Add latency to calls to a specific dependency, selected at L7 by hostname (TLS SNI / HTTP Host). Works over HTTPS and for CDN/cloud endpoints with shared or rotating IPs — slows one named dependency, unlike Network Delay which slows all traffic to an IP.",
+	label:       "Slow outgoing HTTP(s) dependency",
+	description: "Add latency to calls to a specific dependency, selected at L7 by hostname (TLS SNI / HTTP Host). Works over HTTPS and for CDN/cloud endpoints with shared or rotating IPs — slows one named dependency, unlike 'Delay outgoing traffic', which slows all traffic to an IP.",
 	extraParams: []action_kit_api.ActionParameter{
 		{
 			Name: "delay", Label: "Latency", Description: extutil.Ptr("Latency to add before forwarding to the dependency."),
@@ -84,23 +84,23 @@ var latencyFaultSpec = dependencyFaultSpec{
 
 var httpAbortFaultSpec = dependencyFaultSpec{
 	id:          "network_dependency_http_response",
-	label:       "Intercept Outgoing HTTP Request",
-	description: "Intercept a specific dependency's cleartext HTTP requests and return a synthesized HTTP response (L7) — a status code, and optionally a custom body, headers and a delay — selected at L7 by Host header. Cleartext HTTP only; for HTTPS dependencies use 'Slow Outgoing HTTP(s) Dependency' or the L7 mode of 'Reset TCP/HTTP(s) Connection'.",
+	label:       "Intercept outgoing HTTP request",
+	description: "Intercept a specific dependency's cleartext HTTP requests and return a synthesized HTTP response (L7) — a status code, and optionally a custom body, headers and a delay — selected at L7 by Host header. Cleartext HTTP only; for HTTPS dependencies use 'Slow outgoing HTTP(s) dependency' or the L7 mode of 'Reset TCP/HTTP(s) connection'.",
 	extraParams: []action_kit_api.ActionParameter{
 		{
-			Name: "httpStatus", Label: "Response Status", Description: extutil.Ptr("HTTP status code to return."),
+			Name: "httpStatus", Label: "Response status", Description: extutil.Ptr("HTTP status code to return."),
 			Type: action_kit_api.ActionParameterTypeInteger, DefaultValue: extutil.Ptr("503"), Required: extutil.Ptr(true), Order: extutil.Ptr(3),
 		},
 		{
-			Name: "responseHeaders", Label: "Response Headers", Description: extutil.Ptr("Headers to return (e.g. Content-Type, Retry-After)."),
+			Name: "responseHeaders", Label: "Response headers", Description: extutil.Ptr("Headers to return (e.g. Content-Type, Retry-After)."),
 			Type: action_kit_api.ActionParameterTypeKeyValue, Required: extutil.Ptr(false), Order: extutil.Ptr(4), Group: extutil.Ptr(groupResponseDetails),
 		},
 		{
-			Name: "responseBody", Label: "Response Body", Description: extutil.Ptr("Body to return. Empty returns a default message. Content-Length is set automatically."),
+			Name: "responseBody", Label: "Response body", Description: extutil.Ptr("Body to return. Empty returns a default message. Content-Length is set automatically."),
 			Type: action_kit_api.ActionParameterTypeTextarea, Required: extutil.Ptr(false), Order: extutil.Ptr(5), Group: extutil.Ptr(groupResponseDetails),
 		},
 		{
-			Name: "responseDelay", Label: "Response Delay (ms)", Description: extutil.Ptr("Delay before returning the response, e.g. to mimic a slow-then-failing dependency."),
+			Name: "responseDelay", Label: "Response delay (ms)", Description: extutil.Ptr("Delay before returning the response, e.g. to mimic a slow-then-failing dependency."),
 			Type: action_kit_api.ActionParameterTypeInteger, DefaultValue: extutil.Ptr("0"), Required: extutil.Ptr(false), Order: extutil.Ptr(6), MinValue: extutil.Ptr(0), Group: extutil.Ptr(groupResponseDetails),
 		},
 	},
@@ -136,7 +136,7 @@ var httpAbortFaultSpec = dependencyFaultSpec{
 // which drives a dependencyFaultAction built from this spec.
 var resetFaultSpec = dependencyFaultSpec{
 	id:          "network_dependency_reset",
-	label:       "Reset TCP Connection (L7)",
+	label:       "Reset TCP connection (L7)",
 	description: "Reset (RST) connections to a specific dependency, selected at L7 by hostname (TLS SNI / HTTP Host).",
 	buildFault: func(map[string]any) (proxyfault.Fault, error) {
 		return proxyfault.Fault{Reset: true}, nil
@@ -208,7 +208,7 @@ func (a *dependencyFaultAction) Describe() action_kit_api.ActionDescription {
 		Widgets: extutil.Ptr([]action_kit_api.Widget{
 			action_kit_api.MarkdownWidget{
 				Type:        action_kit_api.ComSteadybitWidgetMarkdown,
-				Title:       "Dependency Fault Statistics",
+				Title:       "Dependency fault statistics",
 				MessageType: dependencyStatsMessageType,
 				Append:      false,
 			},
@@ -318,7 +318,7 @@ func decryptsWithCA(spec dependencyFaultSpec) bool {
 }
 
 // httpsInterceptionHint is what decrypting HTTPS means for the workloads.
-const httpsInterceptionHint = "every matched HTTPS connection is decrypted, whatever the Fault Probability. Workloads that don't trust the configured CA fail all their requests to the dependency. Unfaulted requests get a 502 if the extension can't verify the dependency's certificate. Mutual TLS isn't supported."
+const httpsInterceptionHint = "every matched HTTPS connection is decrypted, whatever the fault probability. Workloads that don't trust the configured CA fail all their requests to the dependency. Unfaulted requests get a 502 if the extension can't verify the dependency's certificate. Mutual TLS isn't supported."
 
 // hint adapts the action-level hint to whether HTTPS interception is available,
 // so the UI never warns about a limitation that no longer applies.
@@ -343,7 +343,8 @@ func (a *dependencyFaultAction) Prepare(ctx context.Context, state *DependencyFa
 	// early with a clear message rather than silently passing 443 traffic through.
 	if a.spec.cleartextHTTPOnly && !config.Config.TLSInterceptEnabled() && slices.Contains(opts.Ports, uint16(443)) {
 		return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
-			Title:  "'Intercept Outgoing HTTP Request' synthesizes an HTTP response, which works on cleartext HTTP only — port 443 (HTTPS/TLS) can't be modified without terminating TLS. Remove 443 from the ports, or use 'Slow Outgoing HTTP(s) Dependency' or the L7 mode of 'Reset TCP/HTTP(s) Connection' for HTTPS dependencies.",
+			Title:  "Port 443 can't be intercepted",
+			Detail: new("'Intercept outgoing HTTP request' synthesizes an HTTP response, which works on cleartext HTTP only — port 443 (HTTPS/TLS) can't be modified without terminating TLS. Remove 443 from the ports, or use 'Slow outgoing HTTP(s) dependency' or the L7 mode of 'Reset TCP/HTTP(s) connection' for HTTPS dependencies."),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		}}, nil
 	}
@@ -362,13 +363,15 @@ func (a *dependencyFaultAction) Prepare(ctx context.Context, state *DependencyFa
 	if isUsingHostNetwork(processInfo.Namespaces) {
 		if config.Config.DisallowHostNetwork {
 			return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
-				Title:  "Container is using host network. This is disallowed by your system administrators.",
+				Title:  "Container is using host network",
+				Detail: new("This is disallowed by your system administrators."),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			}}, nil
 		}
 		if extutil.ToBool(request.Config["failOnHostNetwork"]) {
 			return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
-				Title:  "Container is using host network and failOnHostNetwork = true.",
+				Title:  "Container is using host network",
+				Detail: new("The action is configured to fail on host network (failOnHostNetwork = true)."),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			}}, nil
 		}
@@ -394,7 +397,8 @@ func (a *dependencyFaultAction) Prepare(ctx context.Context, state *DependencyFa
 	reserved, conflictWith := reserveDependencyFaultHandle(state.ExecutionId, processInfo, opts)
 	if conflictWith != "" {
 		return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
-			Title:  "Another dependency fault is already active on this target's network namespace with an overlapping port/CIDR scope. Two overlapping dependency faults on the same target don't stack — the first one wins. Stop it first, or scope this fault to different ports or CIDRs.",
+			Title:  "Overlapping dependency fault already active",
+			Detail: new("Another dependency fault is already active on this target's network namespace with an overlapping port/CIDR scope. Two overlapping dependency faults on the same target don't stack — the first one wins. Stop it first, or scope this fault to different ports or CIDRs."),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		}}, nil
 	}
@@ -651,7 +655,7 @@ func (a *dependencyFaultAction) teardown(ctx context.Context, handle *proxyHandl
 func commonDependencyParameters(percentageDescription string) []action_kit_api.ActionParameter {
 	return []action_kit_api.ActionParameter{
 		{
-			Name: "hostname", Label: "Dependency Hostnames", Description: extutil.Ptr("Apply the fault to connections to these hosts, matched by TLS SNI / HTTP Host (subdomain match)."),
+			Name: "hostname", Label: "Dependency hostnames", Description: extutil.Ptr("Apply the fault to connections to these hosts, matched by TLS SNI / HTTP Host (subdomain match)."),
 			Type: action_kit_api.ActionParameterTypeStringArray, Required: extutil.Ptr(true), Order: extutil.Ptr(0),
 		},
 		{
@@ -659,7 +663,7 @@ func commonDependencyParameters(percentageDescription string) []action_kit_api.A
 			Type: action_kit_api.ActionParameterTypeDuration, DefaultValue: extutil.Ptr("30s"), Required: extutil.Ptr(true), Order: extutil.Ptr(1),
 		},
 		{
-			Name: "percentage", Label: "Fault Probability", Description: extutil.Ptr(percentageDescription),
+			Name: "percentage", Label: "Fault probability", Description: extutil.Ptr(percentageDescription),
 			Type: action_kit_api.ActionParameterTypePercentage, DefaultValue: extutil.Ptr("50"), Required: extutil.Ptr(true), Order: extutil.Ptr(2),
 			MinValue: extutil.Ptr(0), MaxValue: extutil.Ptr(100),
 		},
@@ -668,7 +672,7 @@ func commonDependencyParameters(percentageDescription string) []action_kit_api.A
 			Type: action_kit_api.ActionParameterTypeStringArray, Required: extutil.Ptr(false), Order: extutil.Ptr(11), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter),
 		},
 		{
-			Name: "port", Label: "Dependency Ports", Description: extutil.Ptr("Comma-separated destination ports to intercept. Empty intercepts all ports."),
+			Name: "port", Label: "Dependency ports", Description: extutil.Ptr("Comma-separated destination ports to intercept. Empty intercepts all ports."),
 			// No default: an attack intercepts every port unless the user narrows it.
 			Type: action_kit_api.ActionParameterTypeString, Required: extutil.Ptr(false), Order: extutil.Ptr(12), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter),
 		},
@@ -677,7 +681,7 @@ func commonDependencyParameters(percentageDescription string) []action_kit_api.A
 			Type: action_kit_api.ActionParameterTypeStringArray, Required: extutil.Ptr(false), Order: extutil.Ptr(13), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter),
 		},
 		{
-			Name: "failOnHostNetwork", Label: "Fail on Host Network", Description: extutil.Ptr("Should the action fail if the container is using host network?"),
+			Name: "failOnHostNetwork", Label: "Fail on host network", Description: extutil.Ptr("Should the action fail if the container is using host network?"),
 			Type: action_kit_api.ActionParameterTypeBoolean, DefaultValue: extutil.Ptr("true"), Required: extutil.Ptr(false), Order: extutil.Ptr(14),
 		},
 		attackLocalhostParameter(15),
@@ -689,7 +693,7 @@ func commonDependencyParameters(percentageDescription string) []action_kit_api.A
 func attackLocalhostParameter(order int) action_kit_api.ActionParameter {
 	return action_kit_api.ActionParameter{
 		Name:        "attackLocalhost",
-		Label:       "Attack Localhost Traffic",
+		Label:       "Attack localhost traffic",
 		Description: extutil.Ptr("Also intercept localhost (127.0.0.0/8), e.g. sidecars. Its connections may be reset when the attack starts and ends."),
 		Type:        action_kit_api.ActionParameterTypeBoolean, DefaultValue: extutil.Ptr("false"), Required: extutil.Ptr(true), Order: extutil.Ptr(order), Advanced: extutil.Ptr(true), Group: extutil.Ptr(groupTrafficFilter),
 	}

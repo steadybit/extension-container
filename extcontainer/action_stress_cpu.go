@@ -37,7 +37,7 @@ func getStressCpuDescription() action_kit_api.ActionDescription {
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "cpuLoad",
-				Label:        "Load on Container CPU",
+				Label:        "Load on container CPU",
 				Description:  new("How much CPU load should be inflicted?"),
 				Type:         action_kit_api.ActionParameterTypePercentage,
 				DefaultValue: new("80"),

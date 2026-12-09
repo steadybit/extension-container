@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
+
 ## v1.11.2
 
 - fix: ignore the downloaded runc and crun so the release build sees a clean git tree

@@ -85,7 +85,7 @@ func TestUpstreamTLSMessages(t *testing.T) {
 	require.Len(t, msgs, 1)
 	require.Equal(t, action_kit_api.Warn, *msgs[0].Level)
 	require.Contains(t, msgs[0].Message, "Only public CAs")
-	require.Contains(t, msgs[0].Message, "Skip Dependency Certificate Verification")
+	require.Contains(t, msgs[0].Message, "Skip dependency certificate verification")
 
 	msgs = UpstreamTLSMessages(decrypting, []string{"/etc/ssl/certs"}, []string{"/etc/ssl/extra-certs"})
 	require.Len(t, msgs, 1)
@@ -105,7 +105,7 @@ func TestUpstreamErrorTip(t *testing.T) {
 	require.Equal(t, action_kit_api.Warn, *tip.Level)
 	require.Contains(t, tip.Message, "failed to forward 3 time(s)")
 	require.Contains(t, tip.Message, "Only public CAs")
-	require.Contains(t, tip.Message, "Skip Dependency Certificate Verification")
+	require.Contains(t, tip.Message, "Skip dependency certificate verification")
 
 	tip = UpstreamErrorTip(decrypting, []string{"/etc/ssl/extra-certs"}, 3)
 	require.Contains(t, tip.Message, "Custom CAs are configured (/etc/ssl/extra-certs), but they may not include")

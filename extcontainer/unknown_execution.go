@@ -16,7 +16,8 @@ import (
 func unknownExecutionStatus() *action_kit_api.StatusResult {
 	return &action_kit_api.StatusResult{
 		Error: &action_kit_api.ActionKitError{
-			Title:  "The extension lost track of the attack, most likely because it was restarted while the attack was running.",
+			Title:  "Extension lost track of the attack",
+			Detail: new("The extension was most likely restarted while the attack was running."),
 			Status: extutil.Ptr(action_kit_api.Errored),
 		},
 	}

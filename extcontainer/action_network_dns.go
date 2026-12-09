@@ -31,7 +31,7 @@ func getNetworkBlockDnsDescription() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.network_block_dns", BaseActionID),
 		Label:       "Block DNS",
-		Description: "Blocks access to DNS servers",
+		Description: "Blocks access to DNS servers.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(dnsIcon),
 		TargetSelection: &action_kit_api.TargetSelection{
@@ -54,8 +54,8 @@ func getNetworkBlockDnsDescription() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "dnsPort",
-				Label:        "DNS Port",
-				Description:  new("Port number used for DNS queries (typically 53)"),
+				Label:        "DNS port",
+				Description:  new("Port number used for DNS queries (typically 53)."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("53"),
 				Required:     new(true),

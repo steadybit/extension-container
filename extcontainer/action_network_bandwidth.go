@@ -29,7 +29,7 @@ func NewNetworkLimitBandwidthContainerAction(r ociruntime.OciRuntime, client typ
 func getNetworkLimitBandwidthDescription() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.network_bandwidth", BaseActionID),
-		Label:       "Limit Outgoing Bandwidth",
+		Label:       "Limit outgoing bandwidth",
 		Description: "Limit available egress network bandwidth.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(bandwidthIcon),
@@ -46,7 +46,7 @@ func getNetworkLimitBandwidthDescription() action_kit_api.ActionDescription {
 			commonNetworkParameters,
 			action_kit_api.ActionParameter{
 				Name:         "bandwidth",
-				Label:        "Network Bandwidth",
+				Label:        "Network bandwidth",
 				Description:  new("How much traffic should be allowed per second?"),
 				Type:         action_kit_api.ActionParameterTypeBitrate,
 				DefaultValue: new("1024kbit"),
@@ -55,8 +55,8 @@ func getNetworkLimitBandwidthDescription() action_kit_api.ActionDescription {
 			},
 			action_kit_api.ActionParameter{
 				Name:        "networkInterface",
-				Label:       "Network Interface",
-				Description: new("Target Network Interface which should be attacked. All if not specified."),
+				Label:       "Network interface",
+				Description: new("Target network interface which should be attacked. All if not specified."),
 				Type:        action_kit_api.ActionParameterTypeStringArray,
 				Required:    new(false),
 				Advanced:    new(true),

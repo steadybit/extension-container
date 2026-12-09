@@ -106,7 +106,7 @@ func (a *stressAction) Prepare(ctx context.Context, state *StressActionState, re
 func (a *stressAction) Start(ctx context.Context, state *StressActionState) (*action_kit_api.StartResult, error) {
 	s, err := stress.NewStressRunc(ctx, a.ociRuntime, state.Sidecar, state.StressOpts)
 	if err != nil {
-		return nil, extension_kit.ToError("Failed to stess container", err)
+		return nil, extension_kit.ToError("Failed to stress container", err)
 	}
 
 	a.stresses.Store(state.ExecutionId, s)
