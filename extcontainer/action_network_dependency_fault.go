@@ -59,7 +59,7 @@ type dependencyFaultSpec struct {
 var latencyFaultSpec = dependencyFaultSpec{
 	id:          "network_dependency_latency",
 	label:       "Slow outgoing HTTP(s) dependency",
-	description: "Add latency to calls to a specific dependency, selected at L7 by hostname (TLS SNI / HTTP Host). Works over HTTPS and for CDN/cloud endpoints with shared or rotating IPs — slows one named dependency, unlike 'Delay outgoing traffic', which slows all traffic to an IP.",
+	description: "Add latency to calls to a specific dependency, selected at L7 by hostname (TLS SNI / HTTP Host). Works over HTTPS and for CDN/cloud endpoints with shared or rotating IPs — slows one named dependency, unlike \"Delay outgoing traffic\", which slows all traffic to an IP.",
 	extraParams: []action_kit_api.ActionParameter{
 		{
 			Name: "delay", Label: "Latency", Description: extutil.Ptr("Latency to add before forwarding to the dependency."),
@@ -85,7 +85,7 @@ var latencyFaultSpec = dependencyFaultSpec{
 var httpAbortFaultSpec = dependencyFaultSpec{
 	id:          "network_dependency_http_response",
 	label:       "Intercept outgoing HTTP request",
-	description: "Intercept a specific dependency's cleartext HTTP requests and return a synthesized HTTP response (L7) — a status code, and optionally a custom body, headers and a delay — selected at L7 by Host header. Cleartext HTTP only; for HTTPS dependencies use 'Slow outgoing HTTP(s) dependency' or the L7 mode of 'Reset TCP/HTTP(s) connection'.",
+	description: "Intercept a specific dependency's cleartext HTTP requests and return a synthesized HTTP response (L7) — a status code, and optionally a custom body, headers and a delay — selected at L7 by Host header. Cleartext HTTP only; for HTTPS dependencies use \"Slow outgoing HTTP(s) dependency\" or the L7 mode of \"Reset TCP/HTTP(s) connection\".",
 	extraParams: []action_kit_api.ActionParameter{
 		{
 			Name: "httpStatus", Label: "Response status", Description: extutil.Ptr("HTTP status code to return."),
@@ -344,7 +344,7 @@ func (a *dependencyFaultAction) Prepare(ctx context.Context, state *DependencyFa
 	if a.spec.cleartextHTTPOnly && !config.Config.TLSInterceptEnabled() && slices.Contains(opts.Ports, uint16(443)) {
 		return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
 			Title:  "Port 443 can't be intercepted",
-			Detail: new("'Intercept outgoing HTTP request' synthesizes an HTTP response, which works on cleartext HTTP only — port 443 (HTTPS/TLS) can't be modified without terminating TLS. Remove 443 from the ports, or use 'Slow outgoing HTTP(s) dependency' or the L7 mode of 'Reset TCP/HTTP(s) connection' for HTTPS dependencies."),
+			Detail: new("\"Intercept outgoing HTTP request\" synthesizes an HTTP response, which works on cleartext HTTP only — port 443 (HTTPS/TLS) can't be modified without terminating TLS. Remove 443 from the ports, or use \"Slow outgoing HTTP(s) dependency\" or the L7 mode of \"Reset TCP/HTTP(s) connection\" for HTTPS dependencies."),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		}}, nil
 	}
@@ -371,7 +371,7 @@ func (a *dependencyFaultAction) Prepare(ctx context.Context, state *DependencyFa
 		if extutil.ToBool(request.Config["failOnHostNetwork"]) {
 			return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
 				Title:  "Container is using host network",
-				Detail: new("The action is configured to fail on host network (failOnHostNetwork = true)."),
+				Detail: new("The container uses the host network, and \"Fail on host network\" is turned on."),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			}}, nil
 		}

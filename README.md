@@ -24,7 +24,7 @@ our [Reliability Hub](https://hub.steadybit.com/extension/com.steadybit.extensio
 | `STEADYBIT_EXTENSION_DISCOVERY_ATTRIBUTES_EXCLUDES` | `discovery.attributes.excludes`                              | List of Target Attributes which will be excluded during discovery. Checked by key equality and supporting trailing "*"     | false    |         |
 | `STEADYBIT_EXTENSION_HOSTNAME`                      |                                                              | Optional hostname for the targets to be reported. If not given will be read from the UTS namespace of the init process     | false    |         |
 | `STEADYBIT_EXTENSION_NETWORK_STRICT_ROOT_QDISC`     |                                                              | When `true`, network attacks refuse interfaces whose root qdisc isn't `noqueue` (e.g. the kernel default `mq` on `hostNetwork` pods of multi-queue cloud nodes). When `false`, the attack replaces kernel-default root qdiscs (`mq`, `pfifo_fast`, `fq_codel`, `fq`) and restores the snapshotted qdisc tree on revert. User- or CNI-installed root qdiscs (e.g. `htb`, `cake`) are always refused. Set via `extraEnv`. | false    | `true`  |
-| `STEADYBIT_EXTENSION_TLS_INTERCEPT_CA_CERT`         | `tlsIntercept.existingSecret`                                | PEM CA certificate enabling 'Intercept outgoing HTTP request' to synthesize responses for **HTTPS** dependencies, 'Slow outgoing HTTP(s) dependency' to delay each HTTPS request, and the L7 mode of 'Reset TCP/HTTP(s) connection' to reset each HTTPS request. Test environments only — see below. | no      |         |
+| `STEADYBIT_EXTENSION_TLS_INTERCEPT_CA_CERT`         | `tlsIntercept.existingSecret`                                | PEM CA certificate enabling "Intercept outgoing HTTP request" to synthesize responses for **HTTPS** dependencies, "Slow outgoing HTTP(s) dependency" to delay each HTTPS request, and the L7 mode of "Reset TCP/HTTP(s) connection" to reset each HTTPS request. Test environments only — see below. | no      |         |
 | `STEADYBIT_EXTENSION_TLS_INTERCEPT_CA_KEY`          | `tlsIntercept.existingSecret`                                | PEM private key matching the CA certificate.                                                                              | no      |         |
 
 Beyond the settings above, this extension supports the configuration common to all Steadybit
@@ -107,7 +107,7 @@ helm upgrade steadybit-extension-container \
 
 ### Linux package
 
-Please use
+Use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
 to install the extension on your Linux machine. The script will download the latest version of the extension and install
 it using the package manager.
@@ -116,7 +116,7 @@ After installing, configure the extension by editing `/etc/steadybit/extension-c
 
 ## Extension registration
 
-Make sure that the extension is registered with the agent. In most cases this is done automatically. Please refer to
+Make sure that the extension is registered with the agent. In most cases this is done automatically. See
 the [documentation](https://docs.steadybit.com/install-and-configure/install-agent/extension-registration) for more
 information about extension registration and how to verify.
 

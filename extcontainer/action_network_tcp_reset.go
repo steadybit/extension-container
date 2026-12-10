@@ -75,7 +75,7 @@ func (a *networkTcpResetAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.network_tcp_reset", BaseActionID),
 		Label:       "Reset TCP/HTTP(s) connection",
-		Description: "Injects TCP resets for matching connections. By default this is a packet-level reset by IP/port (incoming and outgoing). Enable 'Reset at L7 by hostname (SNI/Host)' to instead reset connections to a named dependency selected by TLS SNI / HTTP Host — which also works over HTTPS and for shared/rotating IPs.",
+		Description: "Injects TCP resets for matching connections. By default this is a packet-level reset by IP/port (incoming and outgoing). Enable \"Reset at L7 by hostname (SNI/Host)\" to instead reset connections to a named dependency selected by TLS SNI / HTTP Host — which also works over HTTPS and for shared/rotating IPs.",
 		Hint:        tcpResetHint(),
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        extutil.Ptr(tcpResetIcon),
@@ -210,7 +210,7 @@ func (a *networkTcpResetAction) Prepare(ctx context.Context, state *NetworkTcpRe
 	if len(extutil.ToStringArray(request.Config["hostname"])) == 0 {
 		return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
 			Title:  "L7 reset needs a hostname",
-			Detail: new("L7 reset needs at least one hostname to select the dependency (TLS SNI / HTTP Host). Add a hostname, or turn off 'Reset at L7 by hostname (SNI/Host)' to reset by IP/port at the packet level."),
+			Detail: new("L7 reset needs at least one hostname to select the dependency (TLS SNI / HTTP Host). Add a hostname, or turn off \"Reset at L7 by hostname (SNI/Host)\" to reset by IP/port at the packet level."),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		}}, nil
 	}
@@ -280,7 +280,7 @@ func (a *networkTcpResetAction) Status(ctx context.Context, state *NetworkTcpRes
 	return &action_kit_api.StatusResult{
 		Completed: false,
 		Messages: extutil.Ptr(action_kit_api.Messages{{
-			Message:   "Per-hostname statistics are collected only in L7 mode (enable **Reset at L7 by hostname (SNI/Host)**). Packet-level TCP reset does not report per-connection statistics.",
+			Message:   "Per-hostname statistics are collected only in L7 mode (enable \"Reset at L7 by hostname (SNI/Host)\"). Packet-level TCP reset does not report per-connection statistics.",
 			Timestamp: extutil.Ptr(time.Now()),
 			Type:      extutil.Ptr(dependencyStatsMessageType),
 		}}),

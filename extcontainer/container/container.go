@@ -35,7 +35,7 @@ func NewClient() (types.Client, error) {
 	}
 
 	if runtime == "" {
-		return nil, fmt.Errorf("failed to detect container runtime, please specify")
+		return nil, fmt.Errorf("failed to detect container runtime: set STEADYBIT_EXTENSION_CONTAINER_RUNTIME")
 	}
 
 	if socket == "" {

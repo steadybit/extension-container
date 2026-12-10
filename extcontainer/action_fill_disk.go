@@ -125,7 +125,7 @@ func (a *fillDiskAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "method",
 				Label:        "Method used to fill disk",
-				Description:  new("Should the disk filled at once or over time?"),
+				Description:  new("Should the disk be filled at once or over time?"),
 				Required:     new(true),
 				Order:        new(5),
 				DefaultValue: new("AT_ONCE"),
@@ -144,8 +144,10 @@ func (a *fillDiskAction) Describe() action_kit_api.ActionDescription {
 				}),
 			},
 			{
+				// Deliberately "Over time" and not the full option label "Over time (dd)":
+				// the tool name adds nothing here and only makes the label longer.
 				Name:         "blocksize",
-				Label:        "Block size (in MBytes) of the file to write for method `Over time`",
+				Label:        "Block size in MB (only for method \"Over time\")",
 				Description:  new("Define the block size for writing the file with the dd command. If the block size is larger than the fill value, the fill value will be used as block size."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("5"),

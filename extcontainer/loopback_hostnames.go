@@ -44,7 +44,7 @@ func loopbackHostnameMessages(ctx context.Context, pid int, hostnames []string) 
 	log.Warn().Strs("hostnames", matched).Msg("dependency hostnames seem to belong to localhost, which is not intercepted")
 	return action_kit_api.Messages{{
 		Level:   extutil.Ptr(action_kit_api.Warn),
-		Message: fmt.Sprintf("Localhost traffic isn't intercepted. Enable 'Attack localhost traffic' to include %s.", strings.Join(matched, ", ")),
+		Message: fmt.Sprintf("Localhost traffic isn't intercepted. Enable \"Attack localhost traffic\" to include %s.", strings.Join(matched, ", ")),
 	}}
 }
 
