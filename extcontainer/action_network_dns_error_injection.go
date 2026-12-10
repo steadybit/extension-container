@@ -309,16 +309,16 @@ func parseDNSInjectOpts(config map[string]any) (dnsinject.Opts, error) {
 }
 
 func formatDNSMetricsMessages(metrics *dnsinject.Metrics) []action_kit_api.Message {
-	markdown := fmt.Sprintf(`### Packets Processed
-- **Total Packets:** %d
-- **DNS Requests Matched:** %d
-- **Hostname Filtered:** %d
+	markdown := fmt.Sprintf(`### Packets processed
+- **Total packets:** %d
+- **DNS requests matched:** %d
+- **Hostname filtered:** %d
 
-### Injections by Type
+### Injections by type
 - **NXDOMAIN:** %d
 - **SERVFAIL:** %d
 - **TIMEOUT:** %d
-- **Total Injected:** %d`,
+- **Total injected:** %d`,
 		metrics.Seen,
 		metrics.DnsMatched,
 		metrics.HostnameFiltered,

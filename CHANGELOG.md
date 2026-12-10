@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: the DNS error injection statistics use sentence case ("Total packets", "Injections by type")
+- fix: the fill memory "Mode" description names its options "Fill and meet specified usage" and "Fill the specified amount" in double quotes
 - fix: grammar of the fill disk mode description ("Should the disk be filled at once or over time?")
 - fix: the TCP reset statistics hint quotes the "Reset at L7 by hostname (SNI/Host)" parameter instead of making it bold
 - fix: hints and error details state the fact or the next step directly, without "please"
