@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: hints and error details state the fact or the next step directly, without "please"
 - fix: texts quote values and labels with double quotes instead of single quotes
 - fix: the "Container is using host network" error names the parameter by its label ("Fail on host network") instead of failOnHostNetwork
 - fix: the fill disk block size label is shorter and no longer shows backticks: Block size in MB (only for method "Over time")
