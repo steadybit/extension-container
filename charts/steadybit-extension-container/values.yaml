@@ -217,7 +217,7 @@ discovery:
 # platform -- The platform the extension is running on. Valid values are: kubernetes, gke-autopilot
 platform: kubernetes
 
-# tlsIntercept -- Optional certificate authority enabling the 'Intercept HTTP Request'
+# tlsIntercept -- Optional certificate authority enabling the "Intercept outgoing HTTP request"
 # attack to synthesize responses for HTTPS dependencies, not only cleartext HTTP.
 #
 # The CA is yours: you generate it, choose how long it lives, and install it in the
