@@ -145,7 +145,7 @@ func (a *fillDiskAction) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "blocksize",
-				Label:        "Block size (in MBytes) of the file to write for method `Over time`",
+				Label:        "Block size in MB (only for method 'Over time')",
 				Description:  new("Define the block size for writing the file with the dd command. If the block size is larger than the fill value, the fill value will be used as block size."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("5"),
