@@ -29,7 +29,7 @@ func NewNetworkCorruptPackagesContainerAction(r ociruntime.OciRuntime, client ty
 func getNetworkCorruptPackagesDescription() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          fmt.Sprintf("%s.network_package_corruption", BaseActionID),
-		Label:       "Corrupt outgoing packages",
+		Label:       "Corrupt outgoing packets",
 		Description: "Inject corrupt packets by introducing single bit error at a random offset into egress network traffic.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(corruptIcon),
@@ -46,7 +46,7 @@ func getNetworkCorruptPackagesDescription() action_kit_api.ActionDescription {
 			commonNetworkParameters,
 			action_kit_api.ActionParameter{
 				Name:         "networkCorruption",
-				Label:        "Package corruption",
+				Label:        "Packet corruption",
 				Description:  new("How much of the traffic should be corrupted?"),
 				Type:         action_kit_api.ActionParameterTypePercentage,
 				DefaultValue: new("15"),
