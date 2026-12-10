@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: the "Container is using host network" error names the parameter by its label ("Fail on host network") instead of failOnHostNetwork
 - fix: the fill disk block size label is shorter and no longer shows backticks: "Block size in MB (only for method 'Over time')"
 - fix: "Corrupt outgoing packets" and its "Packet corruption" parameter said "packages"
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)

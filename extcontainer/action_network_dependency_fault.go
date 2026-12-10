@@ -371,7 +371,7 @@ func (a *dependencyFaultAction) Prepare(ctx context.Context, state *DependencyFa
 		if extutil.ToBool(request.Config["failOnHostNetwork"]) {
 			return &action_kit_api.PrepareResult{Error: &action_kit_api.ActionKitError{
 				Title:  "Container is using host network",
-				Detail: new("The action is configured to fail on host network (failOnHostNetwork = true)."),
+				Detail: new("The container uses the host network, and 'Fail on host network' is turned on."),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			}}, nil
 		}
