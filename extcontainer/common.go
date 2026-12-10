@@ -80,7 +80,7 @@ func AddPrefix(containerId string, runtime types.Runtime) string {
 func getContainerTarget(ctx context.Context, client types.Client, target action_kit_api.Target) (types.Container, string, error) {
 	containerId := target.Attributes["container.id"]
 	if len(containerId) == 0 {
-		return nil, "", extension_kit.ToError("Target is missing the 'container.id' attribute", nil)
+		return nil, "", extension_kit.ToError("Target is missing the \"container.id\" attribute", nil)
 	}
 
 	container, err := client.Info(ctx, RemovePrefix(containerId[0]))
