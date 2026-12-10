@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: grammar of the fill disk mode description ("Should the disk be filled at once or over time?")
 - fix: the TCP reset statistics hint quotes the "Reset at L7 by hostname (SNI/Host)" parameter instead of making it bold
 - fix: hints and error details state the fact or the next step directly, without "please"
 - fix: texts quote values and labels with double quotes instead of single quotes

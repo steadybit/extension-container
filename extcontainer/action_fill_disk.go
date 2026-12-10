@@ -125,7 +125,7 @@ func (a *fillDiskAction) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "method",
 				Label:        "Method used to fill disk",
-				Description:  new("Should the disk filled at once or over time?"),
+				Description:  new("Should the disk be filled at once or over time?"),
 				Required:     new(true),
 				Order:        new(5),
 				DefaultValue: new("AT_ONCE"),
