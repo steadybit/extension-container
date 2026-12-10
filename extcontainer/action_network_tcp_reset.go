@@ -280,7 +280,7 @@ func (a *networkTcpResetAction) Status(ctx context.Context, state *NetworkTcpRes
 	return &action_kit_api.StatusResult{
 		Completed: false,
 		Messages: extutil.Ptr(action_kit_api.Messages{{
-			Message:   "Per-hostname statistics are collected only in L7 mode (enable **Reset at L7 by hostname (SNI/Host)**). Packet-level TCP reset does not report per-connection statistics.",
+			Message:   "Per-hostname statistics are collected only in L7 mode (enable \"Reset at L7 by hostname (SNI/Host)\"). Packet-level TCP reset does not report per-connection statistics.",
 			Timestamp: extutil.Ptr(time.Now()),
 			Type:      extutil.Ptr(dependencyStatsMessageType),
 		}}),
