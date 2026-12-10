@@ -21,14 +21,14 @@ require (
 	github.com/opencontainers/runtime-spec v1.3.0
 	github.com/rs/zerolog v1.35.1
 	github.com/steadybit/action-kit/go/action_kit_api/v2 v2.11.2
-	github.com/steadybit/action-kit/go/action_kit_commons v1.16.4
+	github.com/steadybit/action-kit/go/action_kit_commons v1.16.5
 	github.com/steadybit/action-kit/go/action_kit_sdk v1.4.4
 	github.com/steadybit/action-kit/go/action_kit_test v1.4.17
 	github.com/steadybit/discovery-kit/go/discovery_kit_api v1.8.0
 	github.com/steadybit/discovery-kit/go/discovery_kit_commons v0.3.2
 	github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.6.1
 	github.com/steadybit/discovery-kit/go/discovery_kit_test v1.3.0
-	github.com/steadybit/extension-kit v1.13.3
+	github.com/steadybit/extension-kit v1.13.4
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/sync v0.25.0
 	google.golang.org/grpc v1.85.0
