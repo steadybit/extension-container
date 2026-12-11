@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.11.4
+
+- chore(deps): bump github.com/getkin/kin-openapi to v0.154.0
+
 ## v1.11.3
 
 _Not published: the release build failed the Snyk check on github.com/getkin/kin-openapi v0.153.0. These changes ship with v1.11.4._
