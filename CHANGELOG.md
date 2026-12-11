@@ -1,17 +1,12 @@
 # Changelog
 
-## Unreleased
+## v1.11.3
 
-- fix: the DNS error injection statistics use sentence case ("Total packets", "Injections by type")
-- fix: the fill memory "Mode" description names its options "Fill and meet specified usage" and "Fill the specified amount" in double quotes
-- fix: grammar of the fill disk mode description ("Should the disk be filled at once or over time?")
-- fix: the TCP reset statistics hint quotes the "Reset at L7 by hostname (SNI/Host)" parameter instead of making it bold
-- fix: hints and error details state the fact or the next step directly, without "please"
-- fix: texts quote values and labels with double quotes instead of single quotes
-- fix: the "Container is using host network" error names the parameter by its label ("Fail on host network") instead of failOnHostNetwork
-- fix: the fill disk block size label is shorter and no longer shows backticks: Block size in MB (only for method "Over time")
+- build(deps): bump k8s.io/cri-api from 0.37.3 to 0.37.4
+- fix: fail the network attack when too many tc commands are generated, instead of succeeding without applying the fault
+- fix: fail the stop container step when the container could not be stopped, instead of succeeding
 - fix: "Corrupt outgoing packets" and its "Packet corruption" parameter said "packages"
-- fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
+- fix: sentence case, double quotes and wording fixes in all user-visible texts, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md) (#599, #601, #602)
 
 ## v1.11.2
 
