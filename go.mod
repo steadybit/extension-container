@@ -34,7 +34,7 @@ require (
 	google.golang.org/grpc v1.86.0
 	k8s.io/api v0.37.4
 	k8s.io/apimachinery v0.37.4
-	k8s.io/client-go v0.37.3
+	k8s.io/client-go v0.37.4
 	k8s.io/cri-api v0.37.4
 )
 
