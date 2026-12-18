@@ -20,7 +20,7 @@ RUN go mod download
 
 ARG TARGETOS
 ARG TARGETARCH
-ARG RUNC_VERSION=v1.6.0
+ARG RUNC_VERSION=v1.6.1
 ARG CRUN_VERSION=1.30.1
 
 # As of today the runc binary from debian is built using golang 1.19.8 and will be flagged by CVE scanners as vulnerable to several CVEs.
