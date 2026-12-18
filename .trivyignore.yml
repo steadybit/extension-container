@@ -11,3 +11,17 @@ vulnerabilities:
   - id: CVE-2026-6653
     statement: Waiting for debian upstream fix
     expired_at: 2027-02-01
+  - id: CVE-2026-97044
+    paths:
+      - "usr/sbin/runc"
+    purls:
+      - "pkg:golang/golang.org/x/net"
+    statement: runc v1.6.1 only links golang.org/x/net/bpf, not the affected idna/http2 packages; waiting for runc release-1.6 to bump golang.org/x/net
+    expired_at: 2027-02-01
+  - id: CVE-2026-97047
+    paths:
+      - "usr/sbin/runc"
+    purls:
+      - "pkg:golang/golang.org/x/net"
+    statement: runc v1.6.1 only links golang.org/x/net/bpf, not the affected http2/httputil packages; waiting for runc release-1.6 to bump golang.org/x/net
+    expired_at: 2027-02-01
