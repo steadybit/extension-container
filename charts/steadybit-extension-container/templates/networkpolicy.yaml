@@ -1,0 +1,1 @@
+{{- include "extensionlib.networkPolicy" (list . .Values.containerPorts.http .Values.containerPorts.health) -}}
