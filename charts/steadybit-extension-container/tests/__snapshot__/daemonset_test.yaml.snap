@@ -24,6 +24,7 @@ manifest should match snapshot using containerd and using resource limits:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -169,6 +170,7 @@ manifest should match snapshot using crio using podAnnotations and Labels:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             some-label: some-label-value
             steadybit.com/discovery-disabled: "true"
@@ -314,6 +316,7 @@ manifest should match snapshot using docker:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -458,6 +461,7 @@ manifest should match snapshot with TLS:
               {"extensions":[{"port":8086,"protocol":"https"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -612,6 +616,7 @@ manifest should match snapshot with appArmorProfile for k8s >= 1.30:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -758,6 +763,7 @@ manifest should match snapshot with custom image registry:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -902,6 +908,7 @@ manifest should match snapshot with different containerPorts:
               {"extensions":[{"port":9090,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -1046,6 +1053,7 @@ manifest should match snapshot with discover all deployments:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -1192,6 +1200,7 @@ manifest should match snapshot with extra env vars:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -1344,6 +1353,7 @@ manifest should match snapshot with extra labels:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -1489,6 +1499,7 @@ manifest should match snapshot with global image pull secrets:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -1635,6 +1646,7 @@ manifest should match snapshot with global image registry:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -1779,6 +1791,7 @@ manifest should match snapshot with global priority class:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -1924,6 +1937,7 @@ manifest should match snapshot with image pull secrets:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -2070,6 +2084,7 @@ manifest should match snapshot with legacy image name containing registry:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -2214,6 +2229,7 @@ manifest should match snapshot with mutual TLS:
               {"extensions":[{"port":8086,"protocol":"https"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -2378,6 +2394,7 @@ manifest should match snapshot with mutual TLS using containerPaths:
               {"extensions":[{"port":8086,"protocol":"https"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -2529,6 +2546,7 @@ manifest should match snapshot with platform gke-autopilot:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             cloud.google.com/matching-allowlist: steadybit-extension-container-v1.1.0
             steadybit.com/discovery-disabled: "true"
@@ -2677,6 +2695,7 @@ manifest should match snapshot with podSecurityContext:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -2822,6 +2841,7 @@ manifest should match snapshot with priority class:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
@@ -2967,6 +2987,7 @@ manifest should match snapshot with update strategy:
               {"extensions":[{"port":8086,"protocol":"http"}]}
           labels:
             app: steadybit-extension-container
+            app.kubernetes.io/instance: RELEASE-NAME
             app.kubernetes.io/name: steadybit-extension-container
             steadybit.com/discovery-disabled: "true"
             steadybit.com/extension: "true"
