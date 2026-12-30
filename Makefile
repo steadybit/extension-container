@@ -100,7 +100,11 @@ run: tidy build
 ## container: build the container image
 .PHONY: container
 container:
-	docker buildx build --build-arg BUILD_WITH_COVERAGE="true" --build-arg SKIP_LICENSES_REPORT="true" -t extension-container:latest --output=type=docker .
+	BUILD_WITH_COVERAGE=true SKIP_LICENSES_REPORT=true IMAGE_REPOSITORY=extension-container IMAGE_TAG=latest \
+		IMAGE_ARCH=$$(docker version --format '{{.Server.Arch}}') \
+		GORELEASER_CURRENT_TAG=$$(git describe --tags --abbrev=0 --match='v[0-9]*.[0-9]*.[0-9]*') \
+		goreleaser release --clean --snapshot --skip=sign,archive,nfpm,sbom
+	docker tag extension-container:latest-$$(docker version --format '{{.Server.Arch}}') extension-container:latest
 
 ## container: build the linux packages
 .PHONY: linuxpkg

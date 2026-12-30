@@ -1,25 +1,20 @@
 # syntax=docker/dockerfile:1
 
 ##
-## Build
+## Prepare: third-party runtimes and file capabilities. The extension itself is compiled by goreleaser
+## (dockers_v2), which puts the binaries into the build context, one directory per platform.
 ##
-FROM --platform=$BUILDPLATFORM golang:1.27-trixie AS build
+FROM --platform=$BUILDPLATFORM debian:13-slim AS prepare
 
 WORKDIR /app
 
-# Layers that change with every commit come last, so the CI layer cache keeps the ones before them:
-# a build argument whose value changed invalidates every RUN that follows its declaration.
 # The CI passes the build date as APT_REFRESH, so the cached packages are refreshed at least once a day.
 ARG APT_REFRESH
-RUN echo 'deb [trusted=yes] https://repo.goreleaser.com/apt/ /' > /etc/apt/sources.list.d/goreleaser.list \
-    && apt-get -qq update \
-    && apt-get -qq install -y --no-install-recommends build-essential libcap2-bin goreleaser gpg curl
+RUN apt-get -qq update \
+    && apt-get -qq install -y --no-install-recommends ca-certificates libcap2-bin gpg gpg-agent curl
 
-COPY go.mod go.sum ./
-RUN go mod download
-
-ARG TARGETOS
 ARG TARGETARCH
+ARG TARGETPLATFORM
 ARG RUNC_VERSION=v1.6.1
 ARG CRUN_VERSION=1.30.1
 
@@ -40,17 +35,10 @@ RUN curl --proto "=https" --retry 5 --retry-all-errors -sfL -o ./crun https://gi
     && gpg --verify ./crun.asc ./crun \
     && chmod a+x ./crun
 
-ARG BUILD_WITH_COVERAGE
-ARG BUILD_SNAPSHOT=true
-ARG SKIP_LICENSES_REPORT=false
-ARG VERSION=unknown
-ARG REVISION=unknown
-
-COPY . .
+COPY $TARGETPLATFORM/extension-container ./extension
 
 #Ambient set of capabilities are not really working, therefore we set the capabilities on the binary directly. More on this: https://github.com/kubernetes/kubernetes/issues/56374
-RUN --mount=type=cache,target="/root/.cache/go-build" GOCACHE=/root/.cache/go-build GOOS=$TARGETOS GOARCH=$TARGETARCH goreleaser build --snapshot="${BUILD_SNAPSHOT}" --single-target -o extension \
-    && setcap "cap_setuid,cap_sys_chroot,cap_setgid,cap_net_admin,cap_sys_admin,cap_dac_override,cap_sys_ptrace,cap_sys_resource+eip" ./extension
+RUN setcap "cap_setuid,cap_sys_chroot,cap_setgid,cap_net_admin,cap_sys_admin,cap_dac_override,cap_sys_ptrace,cap_sys_resource+eip" ./extension
 
 ##
 ## Runtime
@@ -87,19 +75,19 @@ LABEL "version"="${VERSION}"
 LABEL "revision"="${REVISION}"
 RUN echo "$VERSION" > /version.txt && echo "$REVISION" > /revision.txt
 
-COPY --from=build /app/runc /usr/sbin/runc
-COPY --from=build /app/crun /usr/bin/crun
+COPY --from=prepare /app/runc /usr/sbin/runc
+COPY --from=prepare /app/crun /usr/bin/crun
 
 USER $USER_UID
 
 WORKDIR /
 
-COPY --from=build /app/dist/nsmount.${TARGETARCH} /nsmount
-COPY --from=build /app/dist/memfill.${TARGETARCH} /memfill
-COPY --from=build /app/dist/dns-inject.${TARGETARCH} /dns-inject
-COPY --from=build /app/dist/transparent-proxy.${TARGETARCH} /transparent-proxy
-COPY --from=build /app/extension /extension
-COPY --from=build /app/licenses /licenses
+COPY dist/nsmount.${TARGETARCH} /nsmount
+COPY dist/memfill.${TARGETARCH} /memfill
+COPY dist/dns-inject.${TARGETARCH} /dns-inject
+COPY dist/transparent-proxy.${TARGETARCH} /transparent-proxy
+COPY --from=prepare /app/extension /extension
+COPY licenses /licenses
 
 EXPOSE 8086 8082
 

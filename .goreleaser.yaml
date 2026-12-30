@@ -6,6 +6,7 @@ before:
 
 release:
   prerelease: "false"
+  disable: '{{ envOrDefault "RELEASE_DISABLED" "false" }}'
 
 git:
   ignore_tags:
@@ -49,6 +50,39 @@ changelog:
     exclude:
       - '^docs:'
       - '^test:'
+
+dockers_v2:
+  - images:
+      - '{{ envOrDefault "IMAGE_REPOSITORY" "ghcr.io/steadybit/extension-container" }}'
+    tags:
+      - '{{ envOrDefault "IMAGE_TAG" .Version }}'
+      - '{{ envOrDefault "IMAGE_TAG_ALIAS" "" }}'
+    platforms:
+      - '{{ if ne (envOrDefault "IMAGE_ARCH" "amd64") "amd64" }}{{ else }}linux/amd64{{ end }}'
+      - '{{ if ne (envOrDefault "IMAGE_ARCH" "arm64") "arm64" }}{{ else }}linux/arm64{{ end }}'
+    extra_files:
+      - licenses
+      - dist/nsmount.amd64
+      - dist/nsmount.arm64
+      - dist/memfill.amd64
+      - dist/memfill.arm64
+      - dist/dns-inject.amd64
+      - dist/dns-inject.arm64
+      - dist/transparent-proxy.amd64
+      - dist/transparent-proxy.arm64
+    labels:
+      org.opencontainers.image.created: "{{ .Date }}"
+      org.opencontainers.image.description: "A Steadybit extension for container based actions (discovery / attacks)"
+      org.opencontainers.image.licenses: "MIT"
+      org.opencontainers.image.revision: "{{ .FullCommit }}"
+      org.opencontainers.image.source: "https://github.com/steadybit/extension-container"
+      org.opencontainers.image.title: "extension-container"
+      org.opencontainers.image.url: "https://github.com/steadybit/extension-container"
+      org.opencontainers.image.version: '{{ if .IsSnapshot }}{{ .Version }}{{ else }}{{ .Tag }}{{ end }}'
+    build_args:
+      VERSION: "{{ .Version }}"
+      REVISION: "{{ .FullCommit }}"
+      APT_REFRESH: '{{ envOrDefault "APT_REFRESH" "" }}'
 
 nfpms:
   - package_name: "steadybit-extension-container"
