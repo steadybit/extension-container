@@ -20,14 +20,19 @@ ARG CRUN_VERSION=1.30.1
 
 # As of today the runc binary from debian is built using golang 1.19.8 and will be flagged by CVE scanners as vulnerable to several CVEs.
 # We are dowonloading the runc binary from the official github release page and will use it instead of the one from the debian package.
-RUN curl --proto "=https" --retry 5 --retry-all-errors -sfL https://github.com/opencontainers/runc/releases/download/$RUNC_VERSION/runc.$TARGETARCH -o ./runc \
-    && curl --proto "=https" --retry 5 --retry-all-errors -sfL -o - https://raw.githubusercontent.com/opencontainers/runc/refs/heads/main/runc.keyring | gpg --import \
-    && curl --proto "=https" --retry 5 --retry-all-errors -sfL -o - https://github.com/opencontainers/runc/releases/download/$RUNC_VERSION/runc.$TARGETARCH.asc | gpg --verify - ./runc \
+# Keys and signatures are downloaded to files, not piped into gpg: curl can only discard a partial download before a retry if it wrote to a file.
+RUN curl --proto "=https" --retry 5 --retry-all-errors -sfL -o ./runc https://github.com/opencontainers/runc/releases/download/$RUNC_VERSION/runc.$TARGETARCH \
+    && curl --proto "=https" --retry 5 --retry-all-errors -sfL -o ./runc.keyring https://raw.githubusercontent.com/opencontainers/runc/refs/heads/main/runc.keyring \
+    && curl --proto "=https" --retry 5 --retry-all-errors -sfL -o ./runc.asc https://github.com/opencontainers/runc/releases/download/$RUNC_VERSION/runc.$TARGETARCH.asc \
+    && gpg --import ./runc.keyring \
+    && gpg --verify ./runc.asc ./runc \
     && chmod a+x ./runc
 
-RUN curl --proto "=https" --retry 5 --retry-all-errors -sfL https://github.com/containers/crun/releases/download/$CRUN_VERSION/crun-$CRUN_VERSION-linux-$TARGETARCH -o ./crun \
-    && curl --proto "=https" --retry 5 --retry-all-errors -sfL -o - https://github.com/giuseppe.gpg | gpg --import \
-    && curl --proto "=https" --retry 5 --retry-all-errors -sfL -o - https://github.com/containers/crun/releases/download/$CRUN_VERSION/crun-$CRUN_VERSION-linux-$TARGETARCH.asc | gpg --verify - ./crun \
+RUN curl --proto "=https" --retry 5 --retry-all-errors -sfL -o ./crun https://github.com/containers/crun/releases/download/$CRUN_VERSION/crun-$CRUN_VERSION-linux-$TARGETARCH \
+    && curl --proto "=https" --retry 5 --retry-all-errors -sfL -o ./crun.keyring https://github.com/giuseppe.gpg \
+    && curl --proto "=https" --retry 5 --retry-all-errors -sfL -o ./crun.asc https://github.com/containers/crun/releases/download/$CRUN_VERSION/crun-$CRUN_VERSION-linux-$TARGETARCH.asc \
+    && gpg --import ./crun.keyring \
+    && gpg --verify ./crun.asc ./crun \
     && chmod a+x ./crun
 
 COPY $TARGETPLATFORM/extension-container ./extension
