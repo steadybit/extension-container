@@ -302,8 +302,8 @@ github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.6.1 h1:VeJgAWmno69lBU
 github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.6.1/go.mod h1:AxFMuTwSVW72qo78nPzDB62BUu7+ffw/uFzgYUSqgis=
 github.com/steadybit/discovery-kit/go/discovery_kit_test v1.3.0 h1:AExq0oXhC9k90gv1ElsdJBrMb6m38xlYYtoMoyyciPE=
 github.com/steadybit/discovery-kit/go/discovery_kit_test v1.3.0/go.mod h1:TEH0reA0pxnIW9fT0d5ft9dfZjVYCiC/ToGecq10u2k=
-github.com/steadybit/extension-kit v1.13.6 h1:WUdX4kdfTuMcRwr69u2xcvrGWA8F+konIKiH1iNR9+U=
-github.com/steadybit/extension-kit v1.13.6/go.mod h1:5pDTlrx2Og4QItVAJzjF/KawPkH831/owq0S0kgYfqA=
+github.com/steadybit/extension-kit v1.13.7 h1:h8NgkJ1ws/gpkIALS5oCkZq6Q/aRhpgsLnv2hryfGV0=
+github.com/steadybit/extension-kit v1.13.7/go.mod h1:5pDTlrx2Og4QItVAJzjF/KawPkH831/owq0S0kgYfqA=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
 github.com/stretchr/objx v0.4.0/go.mod h1:YvHI0jy2hoMjB+UWwv71VJQ9isScKT/TqJzVSSt89Yw=
 github.com/stretchr/objx v0.5.0/go.mod h1:Yh+to48EsGEfYuaHDzXPcE3xhTkx73EhmCGUpEOglKo=
